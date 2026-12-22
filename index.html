@@ -6,45 +6,87 @@
 <title>Classement des joueurs français · SimCompanies</title>
 <meta name="description" content="Classement quotidien des joueurs français de SimCompanies et nouvelles du jour.">
 <style>
-:root{--bg:#121733;--bg2:#0d1128;--panel:#1b2247;--panel2:#232b57;--line:#323b6e;--txt:#f1ead6;--mut:#9aa3c7;--gold:#f2c14e;--fox:#e07a2f;--fox2:#b95a1c;--up:#6fd49a;--down:#f0707a;--upbg:#1e6b43;--downbg:#8b2c35}
+:root{--bg:#0f1430;--bg2:#0a0e24;--panel:#171e42;--panel2:#1f2750;--line:#2d3669;--txt:#f3ecd9;--mut:#98a2c9;--gold:#f2c14e;--fox:#e8863a;--fox2:#c25f1e;--up:#6fe0a2;--down:#ff7b86;--upbg:rgba(111,224,162,.13);--downbg:rgba(255,123,134,.13);--r:14px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg2);border-bottom:1px solid var(--line)}
-header b{font:600 22px Georgia,serif;color:var(--gold)}header small{color:var(--mut);font:italic 12px Georgia,serif}
-.band{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 20px;background:linear-gradient(90deg,var(--fox),var(--fox2));color:#fff}
-.band h1{margin:0;font-size:17px;text-transform:uppercase;letter-spacing:.5px}.band small{opacity:.92;text-transform:uppercase}
-.realm{display:flex;gap:4px;margin-left:auto}
-button,input{font:inherit;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
-button{cursor:pointer}button:hover{border-color:var(--gold)}button.on{border-color:var(--gold);color:var(--gold)}
-main{padding:16px 20px;flex:1;width:100%;max-width:none;margin:0 auto}
-.news{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 18px;margin-bottom:16px}
-.news h2{margin:0 0 4px;font:600 20px Georgia,serif;color:var(--gold)}
-.news .meta{color:var(--mut);font-size:12px;margin-bottom:8px}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:0 9px;margin-left:6px;font-size:11px;color:var(--gold)}
-.news ul{margin:0;padding-left:0;list-style:none}.news li{padding:4px 0}
-.news details{margin-top:8px;color:var(--mut)}.news summary{cursor:pointer;color:var(--gold)}
-.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.grow{flex:1}.mut{color:var(--mut)}.up{color:var(--up)}.down{color:var(--down)}
-.wrap{overflow:auto;max-height:calc(100vh - 150px);border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap}
-th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
-thead th{background:var(--panel2);color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;user-select:none;position:sticky;top:0}
-thead tr.g th{height:34px;box-sizing:border-box}thead tr:not(.g) th{top:34px}
-thead tr.g th{color:var(--gold);text-align:left;border-left:1px solid var(--line)}thead th.s{cursor:pointer}thead th.s:hover{color:var(--txt)}
-tbody tr:nth-child(even){background:rgba(255,255,255,.03)}tbody tr:hover{background:rgba(242,193,78,.1)}
-.l{text-align:left}td a{color:var(--gold);font-weight:600;text-decoration:none}td a:hover{color:var(--fox)}.ext{color:var(--mut);margin-right:6px;font-weight:400}
-.badge{display:inline-flex;gap:6px;justify-content:space-between;min-width:78px;padding:2px 8px;border-radius:4px;font-weight:700;background:#0b0e1f}.badge.u{background:var(--upbg)}.badge.d{background:var(--downbg)}
-.fr{color:var(--mut);font-weight:700}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;
+ background:radial-gradient(900px 500px at 85% -10%,rgba(232,134,58,.18),transparent 60%),radial-gradient(700px 500px at 0% 0%,rgba(90,110,255,.14),transparent 55%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 33% 62%,#fff6,transparent),radial-gradient(1.4px 1.4px at 58% 12%,#fffa,transparent),radial-gradient(1px 1px at 76% 44%,#fff7,transparent),radial-gradient(1.2px 1.2px at 91% 78%,#fff8,transparent),radial-gradient(1px 1px at 22% 88%,#fff6,transparent),radial-gradient(1px 1px at 47% 36%,#fff5,transparent)}
+header,main,footer{position:relative}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px;max-width:1900px;width:100%;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{filter:drop-shadow(0 4px 10px rgba(232,134,58,.45))}
+header b{font:700 24px Georgia,serif;letter-spacing:.2px;background:linear-gradient(90deg,var(--gold),#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{display:block;color:var(--mut);font:italic 13px Georgia,serif}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.date{padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--mut);font-size:12px;letter-spacing:.4px;text-transform:uppercase;background:rgba(23,30,66,.6)}
+.seg{display:flex;padding:4px;gap:4px;background:rgba(10,14,36,.7);border:1px solid var(--line);border-radius:12px}
+.seg button{border:0;background:transparent;color:var(--mut);padding:8px 16px;border-radius:9px;font-weight:600;cursor:pointer;transition:.15s}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:linear-gradient(135deg,var(--fox),var(--fox2));color:#fff;box-shadow:0 4px 14px rgba(232,134,58,.4)}
+button,input{font:inherit;color:var(--txt)}
+main{padding:6px 28px 28px;flex:1;width:100%;max-width:1900px;margin:0 auto}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.kpi{padding:10px 16px;background:rgba(23,30,66,.75);border:1px solid var(--line);border-radius:12px;min-width:150px}
+.kpi small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.kpi b{font-size:19px;font-variant-numeric:tabular-nums}
+h2.sec{margin:26px 0 12px;font:700 19px Georgia,serif;color:var(--gold);display:flex;align-items:center;gap:10px}
+h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pod{position:relative;padding:18px 18px 16px;border-radius:var(--r);background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden}
+.pod:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--m)}
+.pod:after{content:attr(data-n);position:absolute;right:14px;top:2px;font:800 72px Georgia,serif;color:var(--m);opacity:.12}
+.pod .medal{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--m);font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+.pod .nm{margin:6px 0 2px;font:700 21px Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:48px}
+.pod .nm a{color:var(--txt);text-decoration:none}.pod .nm a:hover{color:var(--gold)}
+.pod .val{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}
+.pod .sub{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:12px}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;background:rgba(23,30,66,.8);border:1px solid var(--line);border-radius:12px;transition:.15s}
+.item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,rgba(232,134,58,.28),rgba(242,193,78,.16))}
+.item p{margin:0;line-height:1.45}
+.newshead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 12px;color:var(--mut);font-size:12px}
+.tag{display:inline-block;border:1px solid rgba(242,193,78,.5);border-radius:20px;padding:1px 10px;font-size:11px;color:var(--gold);background:rgba(242,193,78,.08)}
+details.old{margin-top:14px;color:var(--mut)}details.old summary{cursor:pointer;color:var(--gold);font-weight:600}
+details.old .day{margin-top:12px}details.old ul{margin:6px 0 0;padding-left:18px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.grow{flex:1}.mut{color:var(--mut)}.up{color:var(--up)}.down{color:var(--down)}
+.search{position:relative}.search input{width:300px;max-width:100%;padding:10px 14px 10px 38px;background:rgba(10,14,36,.7);border:1px solid var(--line);border-radius:12px;outline:0}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.15)}.search:before{content:"🔍";position:absolute;left:12px;top:9px;font-size:14px;opacity:.7}
+.wrap{overflow:auto;max-height:calc(100vh - 120px);border:1px solid var(--line);border-radius:var(--r);background:rgba(23,30,66,.85);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid rgba(45,54,105,.6)}
+thead th{background:var(--panel2);color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;user-select:none;position:sticky;top:0;z-index:2}
+thead tr.g th{height:36px;box-sizing:border-box;color:var(--gold);text-align:left;border-left:1px solid var(--line);background:#252e5c;font-size:12px}
+thead tr:not(.g) th{top:36px}
+thead th.s{cursor:pointer}thead th.s:hover{color:var(--txt)}
+tbody tr{transition:background .12s}tbody tr:nth-child(even){background:rgba(255,255,255,.02)}tbody tr:hover{background:rgba(242,193,78,.09)}
+tbody td:nth-child(1),tbody td:nth-child(4){border-right:1px solid rgba(45,54,105,.4)}
+.l{text-align:left}td a{color:var(--txt);font-weight:600;text-decoration:none}td a:hover{color:var(--gold)}.ext{color:var(--mut)!important;margin-right:8px;font-weight:400!important}
+.badge{display:inline-flex;gap:6px;justify-content:space-between;min-width:82px;padding:3px 10px;border-radius:8px;font-weight:700;background:rgba(255,255,255,.07);color:var(--mut)}
+.badge.u{background:var(--upbg);color:var(--up)}.badge.d{background:var(--downbg);color:var(--down)}
+.pill{padding:2px 8px;border-radius:7px;font-weight:600}.pill.up{background:var(--upbg)}.pill.down{background:var(--downbg)}
+.fr{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:8px;font-weight:800;color:var(--mut);background:rgba(255,255,255,.05)}
+.fr.m1{background:linear-gradient(135deg,#f6d36b,#c99a1c);color:#2a1d00}.fr.m2{background:linear-gradient(135deg,#e4e8f2,#a4acc2);color:#1c2234}.fr.m3{background:linear-gradient(135deg,#e7a46c,#a8622b);color:#2a1300}
 .empty{padding:40px;text-align:center;color:var(--mut)}
-footer{padding:14px 20px;text-align:center;color:var(--mut);font-size:12px;background:var(--bg2);border-top:1px solid var(--line)}footer a{color:var(--gold)}
+footer{padding:22px 28px;text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line);background:rgba(10,14,36,.6)}footer a{color:var(--gold)}
+@media(max-width:900px){.podium{grid-template-columns:1fr}header,main{padding-left:14px;padding-right:14px}.news{grid-template-columns:1fr}.right{margin-left:0;width:100%}.wrap{max-height:70vh}th,td{padding:8px}}
 </style>
 </head>
 <body>
-<header><svg width="30" height="30" viewBox="0 0 40 40"><path d="M3 5 L15 13 L25 13 L37 5 L35 24 C33 34 27 38 20 38 C13 38 7 34 5 24Z" fill="#e07a2f"/><path d="M3 5 L11 11 L8 18Z M37 5 L29 11 L32 18Z" fill="#7a3410"/><path d="M20 38 C15 38 11 34 11 28 L20 32 L29 28 C29 34 25 38 20 38Z" fill="#f6ead0"/><circle cx="14" cy="23" r="1.9" fill="#121733"/><circle cx="26" cy="23" r="1.9" fill="#121733"/></svg>
-<div><b>Les Français de SimCompanies</b><br><small>le classement du jour, sans chichis</small></div></header>
-<div class="band"><h1>Joueurs français</h1><small id="date"></small><div class="realm" id="realm"></div></div>
+<header><div class="brand"><svg width="42" height="42" viewBox="0 0 40 40"><path d="M3 5 L15 13 L25 13 L37 5 L35 24 C33 34 27 38 20 38 C13 38 7 34 5 24Z" fill="#e07a2f"/><path d="M3 5 L11 11 L8 18Z M37 5 L29 11 L32 18Z" fill="#7a3410"/><path d="M20 38 C15 38 11 34 11 28 L20 32 L29 28 C29 34 25 38 20 38Z" fill="#f6ead0"/><circle cx="14" cy="23" r="1.9" fill="#121733"/><circle cx="26" cy="23" r="1.9" fill="#121733"/></svg>
+<div><b>Les Français de SimCompanies</b><small>le classement du jour, sans chichis</small></div></div>
+<div class="right"><span class="date" id="date"></span><div class="seg" id="realm"></div></div></header>
 <main>
+  <div class="kpis" id="kpis"></div>
+  <div class="podium" id="podium"></div>
+  <h2 class="sec">Les nouvelles du jour</h2>
+  <div id="newshead" class="newshead"></div>
   <section class="news" id="news"></section>
-  <div class="bar"><input id="q" placeholder="Filtrer par nom…" size="24"><span class="grow"></span><span class="mut" id="count"></span></div>
+  <div id="old"></div>
+  <h2 class="sec">Le classement complet</h2>
+  <div class="bar"><div class="search"><input id="q" placeholder="Rechercher une entreprise…"></div><span class="grow"></span><span class="mut" id="count"></span></div>
   <div id="view"></div>
 </main>
 <footer>Données : <a href="https://simcotools.com" target="_blank" rel="noopener noreferrer">SimcoTools</a> · Site de fans, non affilié à SimCompanies · Actus rédigées automatiquement à partir des chiffres du jour.</footer>
@@ -56,8 +98,8 @@ function h(tag,attrs,...kids){const el=document.createElement(tag);
   el.append(...kids.flat(Infinity).filter(x=>x!=null&&x!==false).map(x=>typeof x==='object'?x:String(x)));return el}
 const nf=new Intl.NumberFormat('fr-FR');
 const money=v=>v==null?'—':nf.format(Math.round(v))+' $',num=v=>v==null?'—':nf.format(v),cls=v=>v>0?'up':v<0?'down':'mut';
-const dMoney=v=>h('span',{class:cls(v)},(v>0?'+':'')+money(v)),dNum=v=>h('span',{class:cls(v)},(v>0?'+':'')+num(v));
-const dPct=v=>v==null?h('span',{class:'mut'},'—'):h('span',{class:cls(v)},(v>0?'+':'')+(v*100).toFixed(2).replace('.',',')+' %');
+const pc=v=>v?cls(v)+' pill':'mut',dMoney=v=>h('span',{class:pc(v)},(v>0?'+':'')+money(v)),dNum=v=>h('span',{class:pc(v)},(v>0?'+':'')+num(v));
+const dPct=v=>v==null?h('span',{class:'mut'},'—'):h('span',{class:pc(v)},(v>0?'+':'')+(v*100).toFixed(2).replace('.',',')+' %');
 const lv=v=>v==null?null:v/100;
 const slug=n=>encodeURIComponent(String(n).trim().replace(/\s+/g,'-'));
 const fdate=(d,o)=>d?new Date(d).toLocaleDateString('fr-FR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',...o}):'';
@@ -71,30 +113,43 @@ const COLS=[['FR','frRank',r=>r.frRank],['Rang','rank',r=>r.rank],['Écart','ran
  ['Valeur','patentsValue',f('patentsValue')],['Écart','patentsValueDiff',f('patentsValueDiff')],['Variation','patentsValuePctChange',f('patentsValuePctChange')],
  ['Valeur','bondsSold',f('bondsSold')],['Écart','bondsSoldDiff',f('bondsSoldDiff')],['Variation','bondsSoldPctChange',f('bondsSoldPctChange')]];
 function badge(r){const d=r.rankDiff||0;return h('span',{class:'badge '+(d>0?'u':d<0?'d':'')},num(r.rank),h('span',{},d>0?'↗':d<0?'↘':'→'))}
-function cells(r){const t=r.fetched;return [h('span',{class:'fr'},'#'+r.frRank),badge(r),r.rankDiff?dNum(r.rankDiff):'',
+function cells(r){const t=r.fetched;return [h('span',{class:'fr'+(r.frRank<=3?' m'+r.frRank:'')},r.frRank),badge(r),r.rankDiff?dNum(r.rankDiff):'',
   h('span',{},h('a',{class:'ext',href:`https://www.simcompanies.com/company/${realm}/${slug(r.companyName)}`,target:'_blank',rel:'noopener noreferrer',title:'Voir dans le jeu'},'↗'),r.companyName),
   money(r.companyValue),dMoney(r.companyValueDiff),dPct(r.companyValuePctChange),r.evaRank?num(r.evaRank):'—',r.evaRank?dNum(r.evaRankDiff):'—',
   t?money(r.buildingsValue):'—',t?dMoney(r.buildingsValueDiff):'—',t?dPct(r.buildingsValuePctChange):'—',
   t?num(lv(r.workers)):'—',t?dNum(lv(r.workersDiff)):'—',t?dPct(r.workersPctChange):'—',
   t?money(r.patentsValue):'—',t?dMoney(r.patentsValueDiff):'—',t?dPct(r.patentsValuePctChange):'—',
   t?money(r.bondsSold):'—',t?dMoney(r.bondsSoldDiff):'—',t?dPct(r.bondsSoldPctChange):'—']}
-function drawNews(){const a=DATA.actus,box=$('#news');
-  if(!a){box.replaceChildren(h('h2',{},'Les nouvelles du jour'),h('p',{class:'mut'},'Pas encore d\'actus : la première mise à jour arrive bientôt.'));return}
-  box.replaceChildren(...[h('h2',{},a.titre),h('div',{class:'meta'},fdate(a.date),h('span',{class:'tag'},a.source==='ia'?'✨ rédigé par IA':'rédigé automatiquement')),
-    h('ul',{},a.items.map(x=>h('li',{},x))),
-    DATA.historique?.length?h('details',{},h('summary',{},'Les jours précédents'),DATA.historique.map(j=>h('div',{style:'margin-top:10px'},h('b',{},fdate(j.date)+' · '+j.titre),h('ul',{},j.items.map(x=>h('li',{},x)))))):null].filter(Boolean))}
+const big=v=>v>=1e12?(v/1e12).toFixed(2).replace('.',',')+' Bn $':v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Md $':v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M $':money(v);
+function drawNews(){const a=DATA.actus,box=$('#news'),rn=DATA.realms[realm].name,names=['0','1'].map(r=>DATA.realms[r].name);
+  if(!a){$('#newshead').replaceChildren();box.replaceChildren(h('p',{class:'mut'},'Pas encore d\'actus : la première mise à jour arrive bientôt.'));$('#old').replaceChildren();return}
+  const mentions=x=>names.filter(n=>x.includes(n));let items=a.items.filter(x=>{const m=mentions(x);return !m.length||m.includes(rn)});if(!items.length)items=a.items;
+  $('#newshead').replaceChildren(a.titre&&a.titre!=='Les nouvelles du jour'?h('b',{style:'color:var(--txt);font-size:14px'},a.titre):null,h('span',{},fdate(a.date)),h('span',{class:'tag'},a.source==='ia'?'✨ rédigé par IA':'rédigé automatiquement'));
+  box.replaceChildren(...items.map(x=>{const m=x.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u),t=x.slice(m?m[0].length:0).replace(' ('+rn+')','');
+    return h('div',{class:'item'},h('div',{class:'ico'},m?m[1]:'📰'),h('p',{},t))}));
+  $('#old').replaceChildren(...(DATA.historique?.length?[h('details',{class:'old'},h('summary',{},'Les jours précédents'),DATA.historique.map(j=>h('div',{class:'day'},h('b',{style:'color:var(--txt)'},fdate(j.date)+' · '+j.titre),h('ul',{},j.items.map(x=>h('li',{},x))))))]:[]))}
+function drawTop(){const R=DATA.realms[realm],rows=R.rows;
+  const up=rows.filter(r=>r.companyValueDiff>0).length,dn=rows.filter(r=>r.companyValueDiff<0).length,tot=rows.reduce((s,r)=>s+(r.companyValue||0),0);
+  const k=(l,v)=>h('div',{class:'kpi'},h('small',{},l),h('b',{},v));
+  $('#kpis').replaceChildren(k('Joueurs suivis',num(rows.length)),k('Valeur cumulée',big(tot)),k('En hausse aujourd\'hui',h('span',{class:'up'},'▲ '+num(up))),k('En baisse aujourd\'hui',h('span',{class:'down'},'▼ '+num(dn))));
+  const med=[['#f2c14e','1er'],['#b9c2da','2e'],['#d9945a','3e']];
+  $('#podium').replaceChildren(...rows.slice(0,3).map((r,i)=>h('div',{class:'pod','data-n':i+1,style:'--m:'+med[i][0]},
+    h('div',{class:'medal'},['🥇','🥈','🥉'][i]+' '+med[i][1]+' français'),
+    h('div',{class:'nm'},h('a',{href:`https://www.simcompanies.com/company/${realm}/${slug(r.companyName)}`,target:'_blank',rel:'noopener noreferrer',title:'Voir dans le jeu'},r.companyName)),
+    h('div',{class:'val'},money(r.companyValue)),
+    h('div',{class:'sub'},h('span',{},'Rang mondial ',h('b',{style:'color:var(--txt)'},num(r.rank))),r.rankDiff?dNum(r.rankDiff):null,h('span',{},'· aujourd\'hui '),dMoney(r.companyValueDiff)))))}
 function drawRealm(){$('#realm').replaceChildren(...['0','1'].map(r=>h('button',{class:r===realm?'on':'',onclick:()=>{realm=r;draw()}},DATA.realms[r].name)))}
-function draw(){drawRealm();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);
+function draw(){drawRealm();drawTop();drawNews();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);
   const get=COLS.find(c=>c[1]===sortKey)[2],q=filter.toLowerCase();
   const rows=R.rows.filter(r=>r.companyName.toLowerCase().includes(q)).sort((a,b)=>{const x=get(a),y=get(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,'fr'):x-y)*sortDir});
-  $('#count').textContent=R.rows.length+' entreprise(s)';
+  $('#count').textContent=rows.length+' / '+R.rows.length+' entreprise(s)';
   if(!R.rows.length){$('#view').replaceChildren(h('div',{class:'empty'},'Aucune entreprise pour ce royaume pour l\'instant.'));return}
   const g=(t,n)=>h('th',{colspan:n},t),th=c=>h('th',{class:'s'+(c[1]==='name'?' l':''),onclick:()=>{if(sortKey===c[1])sortDir=-sortDir;else{sortKey=c[1];sortDir=['frRank','rank','name'].includes(c[1])?1:-1}draw()}},c[0]+(sortKey===c[1]?(sortDir>0?' ▲':' ▼'):''));
   $('#view').replaceChildren(h('div',{class:'wrap'},h('table',{},h('thead',{},
     h('tr',{class:'g'},g('',1),g('Rang',2),g('Entreprise',1),g('Valeur de l\'entreprise',3),g('Rang EVA',2),g('Immobilier',3),g('Niveaux',3),g('Brevets',3),g('Obligations',3)),h('tr',{},COLS.map(th))),
     h('tbody',{},rows.map(r=>h('tr',{},cells(r).map((c,i)=>h('td',{class:i===3?'l':''},c))))))))}
 $('#q').addEventListener('input',e=>{filter=e.target.value.trim();if(DATA)draw()});
-fetch('data.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.json()).then(d=>{DATA=d;drawNews();draw()}).catch(()=>$('#view').replaceChildren(h('div',{class:'empty'},'Impossible de charger les données.')));
+fetch('data.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.json()).then(d=>{DATA=d;draw()}).catch(()=>$('#view').replaceChildren(h('div',{class:'empty'},'Impossible de charger les données.')));
 </script>
 </body>
 </html>
