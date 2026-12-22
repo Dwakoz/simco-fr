@@ -2,5 +2,5 @@
 # Une par ligne : royaume;nom exact   (royaume 0 = Magnats, 1 = Entrepreneurs)
 # Tu peux aussi mettre l'identifiant : 0;848285
 # Exemples (enlève le # pour les activer) :
-0;TAMED-FOX
-1;TAMED-FOX
+0;2024397
+1;3226681
