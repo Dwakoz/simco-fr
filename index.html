@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classement des joueurs français · SimCompanies</title>
+<meta name="description" content="Classement quotidien des joueurs français de SimCompanies et nouvelles du jour.">
+<style>
+:root{--bg:#121733;--bg2:#0d1128;--panel:#1b2247;--panel2:#232b57;--line:#323b6e;--txt:#f1ead6;--mut:#9aa3c7;--gold:#f2c14e;--fox:#e07a2f;--fox2:#b95a1c;--up:#6fd49a;--down:#f0707a;--upbg:#1e6b43;--downbg:#8b2c35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg2);border-bottom:1px solid var(--line)}
+header b{font:600 22px Georgia,serif;color:var(--gold)}header small{color:var(--mut);font:italic 12px Georgia,serif}
+.band{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 20px;background:linear-gradient(90deg,var(--fox),var(--fox2));color:#fff}
+.band h1{margin:0;font-size:17px;text-transform:uppercase;letter-spacing:.5px}.band small{opacity:.92;text-transform:uppercase}
+.realm{display:flex;gap:4px;margin-left:auto}
+button,input{font:inherit;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}button.on{border-color:var(--gold);color:var(--gold)}
+main{padding:16px 20px;flex:1;width:100%;max-width:none;margin:0 auto}
+.news{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.news h2{margin:0 0 4px;font:600 20px Georgia,serif;color:var(--gold)}
+.news .meta{color:var(--mut);font-size:12px;margin-bottom:8px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:0 9px;margin-left:6px;font-size:11px;color:var(--gold)}
+.news ul{margin:0;padding-left:0;list-style:none}.news li{padding:4px 0}
+.news details{margin-top:8px;color:var(--mut)}.news summary{cursor:pointer;color:var(--gold)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.grow{flex:1}.mut{color:var(--mut)}.up{color:var(--up)}.down{color:var(--down)}
+.wrap{overflow:auto;max-height:calc(100vh - 150px);border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel2);color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;user-select:none;position:sticky;top:0}
+thead tr.g th{height:34px;box-sizing:border-box}thead tr:not(.g) th{top:34px}
+thead tr.g th{color:var(--gold);text-align:left;border-left:1px solid var(--line)}thead th.s{cursor:pointer}thead th.s:hover{color:var(--txt)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.03)}tbody tr:hover{background:rgba(242,193,78,.1)}
+.l{text-align:left}td a{color:var(--gold);font-weight:600;text-decoration:none}td a:hover{color:var(--fox)}.ext{color:var(--mut);margin-right:6px;font-weight:400}
+.badge{display:inline-flex;gap:6px;justify-content:space-between;min-width:78px;padding:2px 8px;border-radius:4px;font-weight:700;background:#0b0e1f}.badge.u{background:var(--upbg)}.badge.d{background:var(--downbg)}
+.fr{color:var(--mut);font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+footer{padding:14px 20px;text-align:center;color:var(--mut);font-size:12px;background:var(--bg2);border-top:1px solid var(--line)}footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><svg width="30" height="30" viewBox="0 0 40 40"><path d="M3 5 L15 13 L25 13 L37 5 L35 24 C33 34 27 38 20 38 C13 38 7 34 5 24Z" fill="#e07a2f"/><path d="M3 5 L11 11 L8 18Z M37 5 L29 11 L32 18Z" fill="#7a3410"/><path d="M20 38 C15 38 11 34 11 28 L20 32 L29 28 C29 34 25 38 20 38Z" fill="#f6ead0"/><circle cx="14" cy="23" r="1.9" fill="#121733"/><circle cx="26" cy="23" r="1.9" fill="#121733"/></svg>
+<div><b>Les Français de SimCompanies</b><br><small>le classement du jour, sans chichis</small></div></header>
+<div class="band"><h1>Joueurs français</h1><small id="date"></small><div class="realm" id="realm"></div></div>
+<main>
+  <section class="news" id="news"></section>
+  <div class="bar"><input id="q" placeholder="Filtrer par nom…" size="24"><span class="grow"></span><span class="mut" id="count"></span></div>
+  <div id="view"></div>
+</main>
+<footer>Données : <a href="https://simcotools.com" target="_blank" rel="noopener noreferrer">SimcoTools</a> · Site de fans, non affilié à SimCompanies · Actus rédigées automatiquement à partir des chiffres du jour.</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const el=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k.startsWith('on'))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?'':v)}
+  el.append(...kids.flat(Infinity).filter(x=>x!=null&&x!==false).map(x=>typeof x==='object'?x:String(x)));return el}
+const nf=new Intl.NumberFormat('fr-FR');
+const money=v=>v==null?'—':nf.format(Math.round(v))+' $',num=v=>v==null?'—':nf.format(v),cls=v=>v>0?'up':v<0?'down':'mut';
+const dMoney=v=>h('span',{class:cls(v)},(v>0?'+':'')+money(v)),dNum=v=>h('span',{class:cls(v)},(v>0?'+':'')+num(v));
+const dPct=v=>v==null?h('span',{class:'mut'},'—'):h('span',{class:cls(v)},(v>0?'+':'')+(v*100).toFixed(2).replace('.',',')+' %');
+const lv=v=>v==null?null:v/100;
+const slug=n=>encodeURIComponent(String(n).trim().replace(/\s+/g,'-'));
+const fdate=(d,o)=>d?new Date(d).toLocaleDateString('fr-FR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',...o}):'';
+let DATA=null,realm='0',sortKey='frRank',sortDir=1,filter='';
+const f=k=>r=>r.fetched?r[k]:null;
+const COLS=[['FR','frRank',r=>r.frRank],['Rang','rank',r=>r.rank],['Écart','rankDiff',r=>r.rankDiff],['Entreprise','name',r=>r.companyName],
+ ['Valeur','companyValue',r=>r.companyValue],['Écart','companyValueDiff',r=>r.companyValueDiff],['Variation','companyValuePctChange',r=>r.companyValuePctChange],
+ ['Valeur','evaRank',r=>r.evaRank||null],['Variation','evaRankDiff',r=>r.evaRank?r.evaRankDiff:null],
+ ['Valeur','buildingsValue',f('buildingsValue')],['Écart','buildingsValueDiff',f('buildingsValueDiff')],['Variation','buildingsValuePctChange',f('buildingsValuePctChange')],
+ ['Valeur','workers',f('workers')],['Écart','workersDiff',f('workersDiff')],['Variation','workersPctChange',f('workersPctChange')],
+ ['Valeur','patentsValue',f('patentsValue')],['Écart','patentsValueDiff',f('patentsValueDiff')],['Variation','patentsValuePctChange',f('patentsValuePctChange')],
+ ['Valeur','bondsSold',f('bondsSold')],['Écart','bondsSoldDiff',f('bondsSoldDiff')],['Variation','bondsSoldPctChange',f('bondsSoldPctChange')]];
+function badge(r){const d=r.rankDiff||0;return h('span',{class:'badge '+(d>0?'u':d<0?'d':'')},num(r.rank),h('span',{},d>0?'↗':d<0?'↘':'→'))}
+function cells(r){const t=r.fetched;return [h('span',{class:'fr'},'#'+r.frRank),badge(r),r.rankDiff?dNum(r.rankDiff):'',
+  h('span',{},h('a',{class:'ext',href:`https://www.simcompanies.com/company/${realm}/${slug(r.companyName)}`,target:'_blank',rel:'noopener noreferrer',title:'Voir dans le jeu'},'↗'),r.companyName),
+  money(r.companyValue),dMoney(r.companyValueDiff),dPct(r.companyValuePctChange),r.evaRank?num(r.evaRank):'—',r.evaRank?dNum(r.evaRankDiff):'—',
+  t?money(r.buildingsValue):'—',t?dMoney(r.buildingsValueDiff):'—',t?dPct(r.buildingsValuePctChange):'—',
+  t?num(lv(r.workers)):'—',t?dNum(lv(r.workersDiff)):'—',t?dPct(r.workersPctChange):'—',
+  t?money(r.patentsValue):'—',t?dMoney(r.patentsValueDiff):'—',t?dPct(r.patentsValuePctChange):'—',
+  t?money(r.bondsSold):'—',t?dMoney(r.bondsSoldDiff):'—',t?dPct(r.bondsSoldPctChange):'—']}
+function drawNews(){const a=DATA.actus,box=$('#news');
+  if(!a){box.replaceChildren(h('h2',{},'Les nouvelles du jour'),h('p',{class:'mut'},'Pas encore d\'actus : la première mise à jour arrive bientôt.'));return}
+  box.replaceChildren(...[h('h2',{},a.titre),h('div',{class:'meta'},fdate(a.date),h('span',{class:'tag'},a.source==='ia'?'✨ rédigé par IA':'rédigé automatiquement')),
+    h('ul',{},a.items.map(x=>h('li',{},x))),
+    DATA.historique?.length?h('details',{},h('summary',{},'Les jours précédents'),DATA.historique.map(j=>h('div',{style:'margin-top:10px'},h('b',{},fdate(j.date)+' · '+j.titre),h('ul',{},j.items.map(x=>h('li',{},x)))))):null].filter(Boolean))}
+function drawRealm(){$('#realm').replaceChildren(...['0','1'].map(r=>h('button',{class:r===realm?'on':'',onclick:()=>{realm=r;draw()}},DATA.realms[r].name)))}
+function draw(){drawRealm();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);
+  const get=COLS.find(c=>c[1]===sortKey)[2],q=filter.toLowerCase();
+  const rows=R.rows.filter(r=>r.companyName.toLowerCase().includes(q)).sort((a,b)=>{const x=get(a),y=get(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,'fr'):x-y)*sortDir});
+  $('#count').textContent=R.rows.length+' entreprise(s)';
+  if(!R.rows.length){$('#view').replaceChildren(h('div',{class:'empty'},'Aucune entreprise pour ce royaume pour l\'instant.'));return}
+  const g=(t,n)=>h('th',{colspan:n},t),th=c=>h('th',{class:'s'+(c[1]==='name'?' l':''),onclick:()=>{if(sortKey===c[1])sortDir=-sortDir;else{sortKey=c[1];sortDir=['frRank','rank','name'].includes(c[1])?1:-1}draw()}},c[0]+(sortKey===c[1]?(sortDir>0?' ▲':' ▼'):''));
+  $('#view').replaceChildren(h('div',{class:'wrap'},h('table',{},h('thead',{},
+    h('tr',{class:'g'},g('',1),g('Rang',2),g('Entreprise',1),g('Valeur de l\'entreprise',3),g('Rang EVA',2),g('Immobilier',3),g('Niveaux',3),g('Brevets',3),g('Obligations',3)),h('tr',{},COLS.map(th))),
+    h('tbody',{},rows.map(r=>h('tr',{},cells(r).map((c,i)=>h('td',{class:i===3?'l':''},c))))))))}
+$('#q').addEventListener('input',e=>{filter=e.target.value.trim();if(DATA)draw()});
+fetch('data.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.json()).then(d=>{DATA=d;drawNews();draw()}).catch(()=>$('#view').replaceChildren(h('div',{class:'empty'},'Impossible de charger les données.')));
+</script>
+</body>
+</html>

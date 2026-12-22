@@ -1,0 +1,6 @@
+# Entreprises à suivre en plus des joueurs « pays = France ».
+# Une par ligne : royaume;nom exact   (royaume 0 = Magnats, 1 = Entrepreneurs)
+# Tu peux aussi mettre l'identifiant : 0;848285
+# Exemples (enlève le # pour les activer) :
+# 0;TAMED FOX
+# 1;Mon autre entreprise

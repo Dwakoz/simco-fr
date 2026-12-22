@@ -1,0 +1,69 @@
+name: Mise à jour quotidienne
+
+on:
+  schedule:
+    - cron: "17 6 * * *"        # tous les jours vers 7h (heure d'hiver française) / 8h (été)
+  workflow_dispatch:
+    inputs:
+      init_fr:
+        description: "Importer les entreprises pays = France (à faire une seule fois)"
+        type: boolean
+        default: false
+      force:
+        description: "Forcer la mise à jour même sans nouvelles données"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [index.html, ajouts.txt, joueurs.json]
+
+concurrency:
+  group: maj-site
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Récupérer les données et écrire les actus
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INIT_FR: ${{ inputs.init_fr }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          ARGS=""
+          [ "$INIT_FR" = "true" ] && ARGS="$ARGS --init-fr"
+          [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
+          python scripts/update.py $ARGS
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "simco-bot"
+          git config user.email "simco-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Mise à jour $(date -u +%F)" && git push)
+      - name: Préparer le site
+        run: |
+          mkdir _site
+          cp index.html data.json _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: maj
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
