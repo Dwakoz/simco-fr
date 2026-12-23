@@ -254,21 +254,29 @@ def ia_text(cands, day):
     if not key:
         print("Pas de clé ANTHROPIC_API_KEY : texte automatique.")
         return None
-    body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 1200, "system": SYSTEM,
+    body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 3000, "system": SYSTEM,
             "messages": [{"role": "user", "content": json.dumps({"date": day, "faits": cands}, ensure_ascii=False)}]}
     req = urllib.request.Request(os.environ.get("ANTHROPIC_URL", "https://api.anthropic.com/v1/messages"), data=json.dumps(body).encode(),
                                  headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    info = ""
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
-            txt = "".join(b.get("text", "") for b in json.load(r).get("content", []))
+            resp = json.load(r)
+        txt = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+        info = f"stop_reason={resp.get('stop_reason')} blocs={[b.get('type') for b in resp.get('content', [])]} début={txt[:300]!r}"
         m = re.search(r"\{.*\}", txt, re.S)
+        if not m:
+            raise ValueError("pas de JSON dans la réponse")
         j = json.loads(m.group(0))
         titre, items = clean(j["titre"], 90), [clean(x, 300) for x in j["items"] if isinstance(x, str) and x.strip()]
         if not titre or not 1 <= len(items) <= 10:
             raise ValueError("format inattendu")
         return titre, items
+    except urllib.error.HTTPError as e:
+        print("IA indisponible, texte automatique : HTTP", e.code, e.read()[:300].decode("utf-8", "replace"))
+        return None
     except Exception as e:  # on ne bloque jamais la mise à jour pour l'IA
-        print("IA indisponible, texte automatique :", type(e).__name__, str(e)[:200])
+        print("IA indisponible, texte automatique :", type(e).__name__, str(e)[:200], "|", info)
         return None
 
 
