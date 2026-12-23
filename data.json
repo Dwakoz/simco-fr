@@ -1,6 +1,6 @@
 {
  "v": 2,
- "updated": "2026-12-23T12:53:48Z",
+ "updated": "2026-12-23T13:01:22Z",
  "dates": {
   "0": "2026-12-23T00:00:00Z",
   "1": "2026-12-23T00:00:00Z"
@@ -20870,32 +20870,18 @@
  },
  "actus": {
   "date": "2026-12-23",
-  "titre": "Les nouvelles du jour",
+  "titre": "Gazette SimCompanies du 23 décembre 2026 : valeurs, EVA et immobilier",
   "items": [
-   "📈 falbala (Magnats) signe la plus forte hausse de valeur d'entreprise : +14 994 064 $ (+2,74 %).",
-   "📉 DiscWorld Aviations (Magnats) subit la plus forte baisse de valeur : -20 815 207 $ (-0,91 %).",
-   "🏅 Intercontinental (Magnats) gagne 12481 places au rang EVA et passe 9053ᵉ.",
-   "🔻 DASS PAPS (Magnats) perd 8635 places au rang EVA (21111ᵉ).",
-   "🏗️ Polak Inc. HQ (Magnats) investit le plus dans l'immobilier : +1 279 950 $ (+14,32 %).",
-   "🏚️ brinline (Magnats) réduit le plus son immobilier : -1 069 500 $ (-9,50 %).",
-   "💡 Tobarcal (Magnats) fait progresser ses brevets de +34 429 284 $.",
-   "👷 Le Bivic (Magnats) ajoute le plus de niveaux : +24.",
-   "💵 ACFO GROUP (Magnats) vend le plus d'obligations : +4 000 000 $.",
-   "🚀 InPi Incorporation (Magnats) grimpe de 930 places au classement général (12238ᵉ).",
-   "👑 CLAMAT 64 FR reste en tête des joueurs français chez les Magnats avec 3 540 820 432 $.",
-   "📈 Khernet sales (Entrepreneurs) signe la plus forte hausse de valeur d'entreprise : +11 188 368 $ (+0,27 %).",
-   "📉 TAMED FOX (Entrepreneurs) subit la plus forte baisse de valeur : -4 832 225 $ (-0,73 %).",
-   "🏅 Silicium prestige (Entrepreneurs) gagne 3202 places au rang EVA et passe 4566ᵉ.",
-   "🔻 ChronoStrides Co. (Entrepreneurs) perd 1113 places au rang EVA (7328ᵉ).",
-   "🏗️ La Recherche Francaise (Entrepreneurs) investit le plus dans l'immobilier : +724 500 $ (+8,74 %).",
-   "🏚️ Charming HfEj (Entrepreneurs) réduit le plus son immobilier : -569 250 $ (-4,94 %).",
-   "💡 La Recherche Francaise (Entrepreneurs) fait progresser ses brevets de +1 633 392 $.",
-   "👷 Mineral Gestion (Entrepreneurs) ajoute le plus de niveaux : +9.",
-   "💵 La Recherche Francaise (Entrepreneurs) vend le plus d'obligations : +2 000 000 $.",
-   "🚀 WinCorp SARL (Entrepreneurs) grimpe de 137 places au classement général (4150ᵉ).",
-   "👑 Khernet sales reste en tête des joueurs français chez les Entrepreneurs avec 4 118 315 243 $."
+   "📈 Magnats : falbala gagne 14 994 064 de valeur (+2,74 %) et atteint 562 521 759.",
+   "📉 Magnats : DiscWorld Aviations perd 20 815 207 (-0,91 %) et tombe à 2 270 429 541.",
+   "🏆 Khernet sales gagne 11 188 368 (+0,27 %) pour atteindre 4 118 315 243 et devient leader des Entrepreneurs. Chez les Magnats, CLAMAT 64 FR domine avec 3 540 820 432.",
+   "📉 Entrepreneurs : TAMED FOX perd 4 832 225 (-0,73 %) et descend à 654 301 969.",
+   "🏅 Rang EVA : Intercontinental progresse de 12 481 pour atteindre 9 053, tandis que DASS PAPS recule de 8 635 à 21 111 chez les Magnats.",
+   "🏠 Immobilier chez les Magnats : Polak Inc. HQ grimpe de 1 279 950 (+14,3 %) à 10 218 900, et brinline recule de 1 069 500 (-9,5 %) à 10 191 300.",
+   "🏢 Immobilier chez les Entrepreneurs : La Recherche Francaise gagne 724 500 (+8,7 %) à 9 011 400, alors que Charming HfEj perd 569 250 (-4,9 %).",
+   "🔬 Tobarcal bondit de 34 429 284 (+49,4 %) en brevets, à 104 190 732, tandis qu'ACFO GROUP augmente ses obligations de 4 000 000 pour atteindre 7 000 000."
   ],
-  "source": "auto"
+  "source": "ia"
  },
  "historique": [
   {
