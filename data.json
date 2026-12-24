@@ -1,6 +1,6 @@
 {
- "v": 2,
- "updated": "2026-12-24T15:42:23Z",
+ "v": 3,
+ "updated": "2026-12-24T16:09:25Z",
  "dates": {
   "0": "2026-12-24T00:00:00Z",
   "1": "2026-12-24T00:00:00Z"
@@ -20132,18 +20132,20 @@
  },
  "actus": {
   "date": "2026-12-24",
-  "titre": "Flash SimCompanies du 24 décembre 2026",
+  "titre": "Flash SimCompanies du 24/12/2026 : valeurs, EVA et immobilier",
   "items": [
-   "📈 Magnats : TAMED FOX gagne 24,8 M (+1,33 %) et atteint 1,89 Md de valeur d'entreprise, tandis que ses brevets grimpent de 31,3 M.",
-   "📉 Magnats : My prime II perd 16,1 M (-6,66 %) et descend à 225,4 M de valeur d'entreprise.",
-   "🏆 Magnats : CLAMAT 64 FR prend la tête du royaume avec 3,56 Md. Côté EVA, ARTYOM ENERGIE progresse de 5 919 (16 164) et LUCAVIAS recule de 13 409 (22 936).",
-   "🏢 Immobilier : AeroGoeft bondit de 1,45 M (+6,93 %) à 22,36 M, alors que Volaro inc. perd 1,2 M (-5,30 %) à 21,43 M.",
-   "🧪 Magnats : gugus Inc gagne 26 niveaux et atteint le niveau 128, pendant qu'IDAX ENERGIES voit ses obligations augmenter de 9,94 M.",
-   "🚀 Entrepreneurs : Khernet sales prend la tête avec 4,14 Md de valeur d'entreprise (+24,8 M, +0,60 %).",
-   "⚠️ Entrepreneurs : solindine recule de 5,9 M (-4,26 %) à 132,3 M, et FRENCH FAB perd 910 800 en immobilier (-6,49 %).",
-   "📊 Entrepreneurs : l'EVA de Othee Inc gagne 1 133 (4 434), celle de Sptim Industry baisse de 2 587 (7 143), et Prod Traders progresse de 92 au classement (7 367)."
+   "📈 Magnats : TAMED FOX gagne 24 813 649 et atteint 1 891 987 085 de valeur d'entreprise, soit +1,33 %.",
+   "📉 Magnats : My prime II perd 16 077 118 et descend à 225 392 377, soit −6,66 %.",
+   "👑 Magnats : CLAMAT 64 FR devient leader du royaume avec une valeur de 3 555 209 526.",
+   "🧪 Magnats : ARTYOM ENERGIE voit son EVA grimper de 5 919 pour atteindre 16 164, tandis que LUCAVIAS recule de 13 409 à 22 936.",
+   "🏢 Immobilier Magnats : AeroGoeft ajoute 1 449 000 à son parc (+6,93 %) et atteint 22 356 000, pendant que Volaro inc. perd 1 200 600 (−5,30 %).",
+   "📊 Entrepreneurs : Khernet sales progresse de 24 820 740 (+0,60 %) à 4 143 135 983 et devient leader, alors que solindine recule de 5 886 765 (−4,26 %) à 132 266 183.",
+   "🔧 Entrepreneurs : Othee Inc gagne 1 133 d'EVA (4 434), Sptim Industry en perd 2 587 (7 143), O.R.D Group prend 814 200 d'immobilier (+4,03 %), FRENCH FAB en perd 910 800 (−6,49 %).",
+   "🏅 Autres mouvements : Phoen x ajoute 3 628 656 de brevets, Sodiaal gagne 6 niveaux (26), MAJOR LUXE voit ses obligations augmenter de 800 000 (3 300 000), WESTERN FORAGE progresse de 667 au classement et Prod Traders de 92 (7 367)."
   ],
-  "source": "ia"
+  "source": "ia",
+  "blague": "Pourquoi le trésorier de SimCompanies reste-t-il toujours calme ? Parce qu'avec un bilan bien équilibré, il ne craint que les taxes et les jours de bilan !",
+  "blagueSource": "ia"
  },
  "historique": [
   {
@@ -20190,5 +20192,555 @@
    ],
    "source": "auto"
   }
- ]
+ ],
+ "eco": {
+  "0": {
+   "date": "2026-12-24",
+   "phase": "normal",
+   "valeur": 2370984552875,
+   "actives": 24209,
+   "obligations": 16052670000,
+   "jours": 30,
+   "plus": true,
+   "valeurDiff": -717644619,
+   "valeurPct": -0.0003025863111137146
+  },
+  "1": {
+   "date": "2026-12-24",
+   "phase": "normal",
+   "valeur": 779501936838,
+   "actives": 8332,
+   "obligations": 6277000000,
+   "jours": 21,
+   "plus": false,
+   "valeurDiff": 5259679494,
+   "valeurPct": 0.006793325272690581
+  }
+ },
+ "records": {
+  "0": {
+   "semaine": {
+    "jours": 7,
+    "depuis": "2026-12-17",
+    "complet": true,
+    "cats": {
+     "valeur": [
+      {
+       "n": "DisCorp Inc",
+       "v": 106532799,
+       "a": 1065165651
+      },
+      {
+       "n": "TAMED FOX",
+       "v": 97902905,
+       "a": 1891987085
+      },
+      {
+       "n": "CLAMAT 64 FR",
+       "v": 41933916,
+       "a": 3555209526
+      }
+     ],
+     "valeurPct": [
+      {
+       "n": "InPi Incorporation",
+       "v": 0.6675806874836001,
+       "a": 8134592
+      },
+      {
+       "n": "Joseph Comp",
+       "v": 0.5919039227611637,
+       "a": 2756154
+      },
+      {
+       "n": "Hoki Business Pop Corn",
+       "v": 0.3980965838775995,
+       "a": 2214283
+      }
+     ],
+     "eva": [
+      {
+       "n": "NightAngel",
+       "v": 21818,
+       "a": 1152
+      },
+      {
+       "n": "Experience Corporation",
+       "v": 17624,
+       "a": 5738
+      },
+      {
+       "n": "TK Invest Ltd",
+       "v": 15746,
+       "a": 6289
+      }
+     ],
+     "immobilier": [
+      {
+       "n": "reivax Corp",
+       "v": 3760500,
+       "a": 13296300
+      },
+      {
+       "n": "PAM International Group",
+       "v": 2898000,
+       "a": 4985250
+      },
+      {
+       "n": "gringOne",
+       "v": 2622000,
+       "a": 16387500
+      }
+     ],
+     "niveaux": [
+      {
+       "n": "GoupilIndustrie",
+       "v": 66.0,
+       "a": 215.0
+      },
+      {
+       "n": "Le Bivic",
+       "v": 45.0,
+       "a": 168.0
+      },
+      {
+       "n": "reivax Corp",
+       "v": 27.0,
+       "a": 154.0
+      }
+     ]
+    }
+   },
+   "mois": {
+    "jours": 30,
+    "depuis": "2026-11-24",
+    "complet": true,
+    "cats": {
+     "valeur": [
+      {
+       "n": "TAMED FOX",
+       "v": 492831202,
+       "a": 1891987085
+      },
+      {
+       "n": "DisCorp Inc",
+       "v": 175211331,
+       "a": 1065165651
+      },
+      {
+       "n": "CLAMAT 64 FR",
+       "v": 169520907,
+       "a": 3555209526
+      }
+     ],
+     "valeurPct": [
+      {
+       "n": "InPi Incorporation",
+       "v": 4.044476718587799,
+       "a": 8134592
+      },
+      {
+       "n": "AnyComp Inc",
+       "v": 3.7732148302590613,
+       "a": 5384530
+      },
+      {
+       "n": "P817P Inc.",
+       "v": 2.4329058091733184,
+       "a": 3538169
+      }
+     ],
+     "eva": [
+      {
+       "n": "My prime II",
+       "v": 25003,
+       "a": 73
+      },
+      {
+       "n": "Stingkron",
+       "v": 23554,
+       "a": 502
+      },
+      {
+       "n": "Union Agroalimentaire Picarde",
+       "v": 23260,
+       "a": 1330
+      }
+     ],
+     "immobilier": [
+      {
+       "n": "reivax Corp",
+       "v": 7679700,
+       "a": 13296300
+      },
+      {
+       "n": "gringOne",
+       "v": 4719600,
+       "a": 16387500
+      },
+      {
+       "n": "Vitalis Prospera",
+       "v": 4657500,
+       "a": 37329000
+      }
+     ],
+     "niveaux": [
+      {
+       "n": "SOUBO EXTRACTION",
+       "v": 105.0,
+       "a": 137.0
+      },
+      {
+       "n": "Stacking Ind.",
+       "v": 101.0,
+       "a": 182.0
+      },
+      {
+       "n": "GoupilIndustrie",
+       "v": 82.0,
+       "a": 215.0
+      }
+     ]
+    }
+   },
+   "annee": {
+    "jours": 365,
+    "depuis": "2025-12-24",
+    "complet": true,
+    "cats": {
+     "valeur": [
+      {
+       "n": "CLAMAT 64 FR",
+       "v": 1721097552,
+       "a": 3555209526
+      },
+      {
+       "n": "TAMED FOX",
+       "v": 1200714467,
+       "a": 1891987085
+      },
+      {
+       "n": "Phimimilou",
+       "v": 1188416867,
+       "a": 2141550878
+      }
+     ],
+     "valeurPct": [
+      {
+       "n": "NAKIB Materials",
+       "v": 59.22555661115764,
+       "a": 186437425
+      },
+      {
+       "n": "RS Industry Inc",
+       "v": 44.62709907677996,
+       "a": 192275105
+      },
+      {
+       "n": "TGService SAS",
+       "v": 25.99846462095604,
+       "a": 30789994
+      }
+     ],
+     "eva": [],
+     "immobilier": [
+      {
+       "n": "Vitalis Prospera",
+       "v": 37304850,
+       "a": 37329000
+      },
+      {
+       "n": "Stingkron",
+       "v": 17657100,
+       "a": 27724200
+      },
+      {
+       "n": "Benjorino",
+       "v": 16815300,
+       "a": 16832550
+      }
+     ],
+     "niveaux": [
+      {
+       "n": "Vitalis Prospera",
+       "v": 351.0,
+       "a": 356.0
+      },
+      {
+       "n": "YesMany",
+       "v": 332.0,
+       "a": 544.0
+      },
+      {
+       "n": "RS Industry Inc",
+       "v": 302.0,
+       "a": 370.0
+      }
+     ]
+    }
+   }
+  },
+  "1": {
+   "semaine": {
+    "jours": 7,
+    "depuis": "2026-12-17",
+    "complet": true,
+    "cats": {
+     "valeur": [
+      {
+       "n": "Khernet sales",
+       "v": 87605361,
+       "a": 4143135983
+      },
+      {
+       "n": "TAMED FOX",
+       "v": 46817903,
+       "a": 673800981
+      },
+      {
+       "n": "Ingen Corp Inc",
+       "v": 27089282,
+       "a": 523792119
+      }
+     ],
+     "valeurPct": [
+      {
+       "n": "GOLDEN ATELIER INDUSTRIES",
+       "v": 0.43800558179930194,
+       "a": 2039867
+      },
+      {
+       "n": "Marseille Industries",
+       "v": 0.405892941380937,
+       "a": 2265006
+      },
+      {
+       "n": "Mexios Inc",
+       "v": 0.31508622891018234,
+       "a": 4403223
+      }
+     ],
+     "eva": [
+      {
+       "n": "ORAMA LLC",
+       "v": 5444,
+       "a": 2592
+      },
+      {
+       "n": "GOLDEN ATELIER INDUSTRIES",
+       "v": 2944,
+       "a": 4353
+      },
+      {
+       "n": "Food and Good",
+       "v": 2581,
+       "a": 4233
+      }
+     ],
+     "immobilier": [
+      {
+       "n": "O.R.D Group",
+       "v": 1918200,
+       "a": 21003600
+      },
+      {
+       "n": "La Recherche Francaise",
+       "v": 1242000,
+       "a": 9011400
+      },
+      {
+       "n": "Othee Inc",
+       "v": 1014300,
+       "a": 8404200
+      }
+     ],
+     "niveaux": [
+      {
+       "n": "Prod Traders",
+       "v": 13.0,
+       "a": 16.0
+      },
+      {
+       "n": "Christmas Inc",
+       "v": 12.0,
+       "a": 49.0
+      },
+      {
+       "n": "O.R.D Group",
+       "v": 11.0,
+       "a": 153.0
+      }
+     ]
+    }
+   },
+   "mois": {
+    "jours": 30,
+    "depuis": "2026-11-24",
+    "complet": true,
+    "cats": {
+     "valeur": [
+      {
+       "n": "Khernet sales",
+       "v": 345565816,
+       "a": 4143135983
+      },
+      {
+       "n": "Phimimilou",
+       "v": 97467905,
+       "a": 2130385446
+      },
+      {
+       "n": "TAMED FOX",
+       "v": 89784904,
+       "a": 673800981
+      }
+     ],
+     "valeurPct": [
+      {
+       "n": "Mexios Inc",
+       "v": 1.7530261120961954,
+       "a": 4403223
+      },
+      {
+       "n": "TechNova Ltd",
+       "v": 1.6993141224048174,
+       "a": 4869865
+      },
+      {
+       "n": "NutriNova Tarko",
+       "v": 1.0586119858212435,
+       "a": 120437330
+      }
+     ],
+     "eva": [
+      {
+       "n": "Ingen Corp Inc",
+       "v": 7833,
+       "a": 453
+      },
+      {
+       "n": "2 Joyeuses Compagnies",
+       "v": 7428,
+       "a": 924
+      },
+      {
+       "n": "Zarr Electronics",
+       "v": 6855,
+       "a": 1091
+      }
+     ],
+     "immobilier": [
+      {
+       "n": "O.R.D Group",
+       "v": 5644200,
+       "a": 21003600
+      },
+      {
+       "n": "Charming HfEj",
+       "v": 2777250,
+       "a": 10953750
+      },
+      {
+       "n": "gringOne",
+       "v": 2097600,
+       "a": 15342150
+      }
+     ],
+     "niveaux": [
+      {
+       "n": "Mathsociety",
+       "v": 75.0,
+       "a": 254.0
+      },
+      {
+       "n": "Othee Inc",
+       "v": 62.0,
+       "a": 260.0
+      },
+      {
+       "n": "Mon beau Sapin",
+       "v": 43.0,
+       "a": 267.0
+      }
+     ]
+    }
+   },
+   "annee": {
+    "jours": 365,
+    "depuis": "2025-12-24",
+    "complet": true,
+    "cats": {
+     "valeur": [
+      {
+       "n": "Khernet sales",
+       "v": 3161871175,
+       "a": 4143135983
+      },
+      {
+       "n": "Phimimilou",
+       "v": 922842097,
+       "a": 2130385446
+      },
+      {
+       "n": "World company pei",
+       "v": 750077279,
+       "a": 1310456785
+      }
+     ],
+     "valeurPct": [
+      {
+       "n": "LupusMarket",
+       "v": 15.9348851717251,
+       "a": 22096943
+      },
+      {
+       "n": "DASS PAPS",
+       "v": 15.13905812539057,
+       "a": 55552139
+      },
+      {
+       "n": "MAJOR LUXE",
+       "v": 10.442859994485909,
+       "a": 46318546
+      }
+     ],
+     "eva": [],
+     "immobilier": [
+      {
+       "n": "NutriNova Tarko",
+       "v": 21993750,
+       "a": 22011000
+      },
+      {
+       "n": "TAMED FOX",
+       "v": 20948400,
+       "a": 29318100
+      },
+      {
+       "n": "Lasker.",
+       "v": 20141100,
+       "a": 29049000
+      }
+     ],
+     "niveaux": [
+      {
+       "n": "Lasker.",
+       "v": 240.0,
+       "a": 355.0
+      },
+      {
+       "n": "TAMED FOX",
+       "v": 233.0,
+       "a": 323.0
+      },
+      {
+       "n": "LupusMarket",
+       "v": 180.0,
+       "a": 210.0
+      }
+     ]
+    }
+   }
+  }
+ }
 }
