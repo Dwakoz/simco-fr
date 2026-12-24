@@ -71,6 +71,26 @@ tbody td:nth-child(1),tbody td:nth-child(4){border-right:1px solid rgba(45,54,10
 .fr.m1{background:linear-gradient(135deg,#f6d36b,#c99a1c);color:#2a1d00}.fr.m2{background:linear-gradient(135deg,#e4e8f2,#a4acc2);color:#1c2234}.fr.m3{background:linear-gradient(135deg,#e7a46c,#a8622b);color:#2a1300}
 .empty{padding:40px;text-align:center;color:var(--mut)}
 footer{padding:22px 28px;text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line);background:rgba(10,14,36,.6)}footer a{color:var(--gold)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
+.box{background:rgba(23,30,66,.8);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.eco .ph{display:flex;align-items:center;gap:10px;font:700 20px Georgia,serif}
+.eco .ph i{font-style:normal;font-size:26px}
+.eco .big{font-size:24px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:8px}
+.eco .sub{display:flex;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-top:6px}
+.joke p{margin:0;font:italic 17px/1.5 Georgia,serif}
+.joke small{display:block;margin-top:10px;color:var(--mut);font-size:12px}
+.tabs{display:inline-flex;background:rgba(23,30,66,.8);border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 12px}
+.tabs button{background:none;border:0;color:var(--mut);font:600 13px inherit;padding:6px 14px;border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--fox);color:#1b1206}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rec ol{list-style:none;margin:0;padding:0}
+.rec li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line)}
+.rec li:first-child{border-top:0}
+.rec li span.n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec li b{font-variant-numeric:tabular-nums;color:var(--gold)}
+.note{color:var(--mut);font-size:12px;margin:0 0 10px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
 @media(max-width:900px){.podium{grid-template-columns:1fr}header,main{padding-left:14px;padding-right:14px}.news{grid-template-columns:1fr}.right{margin-left:0;width:100%}.wrap{max-height:70vh}th,td{padding:8px}}
 </style>
 </head>
@@ -81,10 +101,15 @@ footer{padding:22px 28px;text-align:center;color:var(--mut);font-size:12px;borde
 <main>
   <div class="kpis" id="kpis"></div>
   <div class="podium" id="podium"></div>
+  <div class="duo" id="duo"></div>
   <h2 class="sec">Les nouvelles du jour</h2>
   <div id="newshead" class="newshead"></div>
   <section class="news" id="news"></section>
   <div id="old"></div>
+  <h2 class="sec">Les records</h2>
+  <div class="tabs" id="tabs"></div>
+  <p class="note" id="recnote"></p>
+  <section class="recs" id="recs"></section>
   <h2 class="sec">Le classement complet</h2>
   <div class="bar"><div class="search"><input id="q" placeholder="Rechercher une entreprise…"></div><span class="grow"></span><span class="mut" id="count"></span></div>
   <div id="view"></div>
@@ -138,8 +163,28 @@ function drawTop(){const R=DATA.realms[realm],rows=R.rows;
     h('div',{class:'nm'},h('a',{href:`https://www.simcompanies.com/company/${realm}/${slug(r.companyName)}`,target:'_blank',rel:'noopener noreferrer',title:'Voir dans le jeu'},r.companyName)),
     h('div',{class:'val'},money(r.companyValue)),
     h('div',{class:'sub'},h('span',{},'Rang mondial ',h('b',{style:'color:var(--txt)'},num(r.rank))),r.rankDiff?dNum(r.rankDiff):null,h('span',{},'· aujourd\'hui '),dMoney(r.companyValueDiff)))))}
+const PHASES={normal:['🌤️','Économie normale'],boom:['🚀','Boom économique'],recession:['📉','Récession']};
+function nextFriday(){const n=new Date(),d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),15));let k=(5-d.getUTCDay()+7)%7;if(k===0&&n>=d)k=7;d.setUTCDate(d.getUTCDate()+k);return d}
+function drawDuo(){const e=DATA.eco&&DATA.eco[realm],a=DATA.actus,kids=[];
+  if(e){const ph=PHASES[e.phase]||['📊',e.phase||'—'],d=nextFriday();
+    kids.push(h('div',{class:'box eco'},h('h3',{},'Ambiance de l\'économie'),h('div',{class:'ph'},h('i',{},ph[0]),ph[1]),
+      h('div',{class:'big'},big(e.valeur)),
+      h('div',{class:'sub'},h('span',{},'valeur totale du royaume'),e.valeurPct!=null?h('span',{class:pc(e.valeurPct)},(e.valeurPct>0?'+':'')+(e.valeurPct*100).toFixed(2).replace('.',',')+' % sur 24 h'):null),
+      h('div',{class:'sub'},h('span',{},num(e.actives)+' entreprises actives'),h('span',{},'· phase en cours depuis '+(e.plus?'plus de ':'')+e.jours+' jour'+(e.jours>1?'s':'')),
+        h('span',{},'· prochain changement : '+d.toLocaleString('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})))))}
+  if(a&&a.blague)kids.push(h('div',{class:'box joke'},h('h3',{},'😄 La blague du jour'),h('p',{},a.blague),h('small',{},a.blagueSource==='ia'?'écrite par l\'IA, sans méchanceté':'une blague maison')));
+  $('#duo').replaceChildren(...kids);$('#duo').style.display=kids.length?'':'none'}
+const REC=[['valeur','💰','Plus forte hausse de valeur',v=>'+'+big(v)],['valeurPct','📈','Plus forte hausse en %',v=>'+'+(v*100).toFixed(1).replace('.',',')+' %'],
+  ['eva','🏆','Meilleure progression EVA',v=>'+'+num(v)+' place'+(v>1?'s':'')],['immobilier','🏗️','Plus gros investissement immobilier',v=>'+'+big(v)],['niveaux','👷','Plus de niveaux gagnés',v=>'+'+v.toFixed(1).replace('.',',')]];
+const PER=[['semaine','Semaine'],['mois','Mois'],['annee','Année']];let per='semaine';
+function drawRecs(){const R=DATA.records&&DATA.records[realm],P=R&&R[per];
+  $('#tabs').replaceChildren(...PER.map(x=>h('button',{class:x[0]===per?'on':'',onclick:()=>{per=x[0];drawRecs()}},x[1])));
+  if(!P){$('#recnote').textContent='Les records arrivent après la prochaine mise à jour.';$('#recs').replaceChildren();return}
+  $('#recnote').textContent='Évolution sur '+P.jours+' jours (depuis le '+fdate(P.depuis)+').'+(P.complet?'':' Historique encore incomplet : certains records seront plus précis dans quelques jours.');
+  const boxes=REC.map(c=>{const l=P.cats[c[0]]||[];return h('div',{class:'box rec'},h('h3',{},c[1]+' '+c[2]),l.length?h('ol',{},l.map((x,i)=>h('li',{},h('span',{},['🥇','🥈','🥉'][i]),h('span',{class:'n',title:x.n},x.n),h('b',{},c[3](x.v))))):h('p',{class:'mut',style:'margin:0'},'Pas encore de données.'))});
+  $('#recs').replaceChildren(...boxes)}
 function drawRealm(){$('#realm').replaceChildren(...['0','1'].map(r=>h('button',{class:r===realm?'on':'',onclick:()=>{realm=r;draw()}},DATA.realms[r].name)))}
-function draw(){drawRealm();drawTop();drawNews();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);
+function draw(){drawRealm();drawTop();drawDuo();drawNews();drawRecs();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);
   const get=COLS.find(c=>c[1]===sortKey)[2],q=filter.toLowerCase();
   const rows=R.rows.filter(r=>r.companyName.toLowerCase().includes(q)).sort((a,b)=>{const x=get(a),y=get(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,'fr'):x-y)*sortDir});
   $('#count').textContent=rows.length+' / '+R.rows.length+' entreprise(s)';
