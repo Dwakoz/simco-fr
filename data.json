@@ -1,6 +1,6 @@
 {
  "v": 3,
- "updated": "2026-12-25T12:13:08Z",
+ "updated": "2026-12-25T14:26:14Z",
  "dates": {
   "0": "2026-12-25T00:00:00Z",
   "1": "2026-12-25T00:00:00Z"
@@ -19948,22 +19948,22 @@
  "eco": {
   "0": {
    "date": "2026-12-25",
-   "phase": "",
+   "phase": "normal",
    "valeur": 2365220906825,
    "actives": 24023,
    "obligations": 15980090000,
-   "jours": 1,
-   "plus": false,
+   "jours": 29,
+   "plus": true,
    "valeurDiff": -5763646050,
    "valeurPct": -0.0024309083089601486
   },
   "1": {
    "date": "2026-12-25",
-   "phase": "",
+   "phase": "normal",
    "valeur": 770003358781,
    "actives": 8202,
    "obligations": 6283245000,
-   "jours": 1,
+   "jours": 21,
    "plus": false,
    "valeurDiff": -9498578057,
    "valeurPct": -0.01218544510040652
