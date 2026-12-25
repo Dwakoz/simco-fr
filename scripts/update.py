@@ -318,13 +318,16 @@ def fetch_eco(realm):
     if not s:
         return None
     t, y = s[0], (s[1] if len(s) > 1 else None)
-    streak = 1
-    for x in s[1:]:
-        if x.get("phase") != t.get("phase"):
+    # le jour le plus récent n'a parfois pas encore de phase : on prend la dernière phase connue
+    ph = next((x for x in s if x.get("phase")), None)
+    phase = ph.get("phase") if ph else ""
+    streak = 0
+    for x in s[s.index(ph):] if ph else []:
+        if x.get("phase") != phase:
             break
         streak += 1
-    out = {"date": str(t.get("date", ""))[:10], "phase": clean(t.get("phase", ""), 20), "valeur": t.get("companiesValue"),
-           "actives": t.get("activeCompanies"), "obligations": t.get("bondsSold"), "jours": streak, "plus": streak >= len(s)}
+    out = {"date": str(t.get("date", ""))[:10], "phase": clean(phase, 20), "valeur": t.get("companiesValue"),
+           "actives": t.get("activeCompanies"), "obligations": t.get("bondsSold"), "jours": streak, "plus": bool(ph) and s.index(ph) + streak >= len(s)}
     if y and y.get("companiesValue") and t.get("companiesValue"):
         out["valeurDiff"] = t["companiesValue"] - y["companiesValue"]
         out["valeurPct"] = out["valeurDiff"] / y["companiesValue"]
@@ -499,7 +502,14 @@ def main():
     suivi = Suivi()
     pending_hist = any(c["id"] not in set(suivi.known[r]) for r in ("0", "1") for c in joueurs[r])
     if unchanged and not pending_hist:
-        print("Pas de nouvelles données SimcoTools depuis la dernière mise à jour : rien à faire.")
+        eco = {r: fetch_eco(int(r)) for r in ("0", "1")}
+        if eco != prev.get("eco"):  # l'économie peut changer sans que le classement change
+            prev["eco"] = eco
+            prev["updated"] = data["updated"]
+            save("data.json", prev)
+            print("Économie mise à jour.")
+        else:
+            print("Pas de nouvelles données SimcoTools depuis la dernière mise à jour : rien à faire.")
         return
     # photo du jour pour les records, puis historique des entreprises encore inconnues
     for r in ("0", "1"):

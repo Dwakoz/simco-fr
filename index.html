@@ -97,7 +97,7 @@ footer{padding:22px 28px;text-align:center;color:var(--mut);font-size:12px;borde
 <body>
 <header><div class="brand"><svg width="42" height="42" viewBox="0 0 40 40"><path d="M3 5 L15 13 L25 13 L37 5 L35 24 C33 34 27 38 20 38 C13 38 7 34 5 24Z" fill="#e07a2f"/><path d="M3 5 L11 11 L8 18Z M37 5 L29 11 L32 18Z" fill="#7a3410"/><path d="M20 38 C15 38 11 34 11 28 L20 32 L29 28 C29 34 25 38 20 38Z" fill="#f6ead0"/><circle cx="14" cy="23" r="1.9" fill="#121733"/><circle cx="26" cy="23" r="1.9" fill="#121733"/></svg>
 <div><b>Les Français de SimCompanies</b><small>le classement du jour, sans chichis</small></div></div>
-<div class="right"><span class="date" id="date"></span><div class="seg" id="realm"></div></div></header>
+<div class="right"><span class="date" id="date"></span><span class="date" id="upd" title="Dernière récupération des données"></span><div class="seg" id="realm"></div></div></header>
 <main>
   <div class="kpis" id="kpis"></div>
   <div class="podium" id="podium"></div>
@@ -166,11 +166,11 @@ function drawTop(){const R=DATA.realms[realm],rows=R.rows;
 const PHASES={normal:['🌤️','Économie normale'],boom:['🚀','Boom économique'],recession:['📉','Récession']};
 function nextFriday(){const n=new Date(),d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),15));let k=(5-d.getUTCDay()+7)%7;if(k===0&&n>=d)k=7;d.setUTCDate(d.getUTCDate()+k);return d}
 function drawDuo(){const e=DATA.eco&&DATA.eco[realm],a=DATA.actus,kids=[];
-  if(e){const ph=PHASES[e.phase]||['📊',e.phase||'—'],d=nextFriday();
+  if(e){const ph=PHASES[e.phase]||(e.phase?['📊',e.phase]:['📊','Phase non communiquée']),d=nextFriday();
     kids.push(h('div',{class:'box eco'},h('h3',{},'Ambiance de l\'économie'),h('div',{class:'ph'},h('i',{},ph[0]),ph[1]),
       h('div',{class:'big'},big(e.valeur)),
       h('div',{class:'sub'},h('span',{},'valeur totale du royaume'),e.valeurPct!=null?h('span',{class:pc(e.valeurPct)},(e.valeurPct>0?'+':'')+(e.valeurPct*100).toFixed(2).replace('.',',')+' % sur 24 h'):null),
-      h('div',{class:'sub'},h('span',{},num(e.actives)+' entreprises actives'),h('span',{},'· phase en cours depuis '+(e.plus?'plus de ':'')+e.jours+' jour'+(e.jours>1?'s':'')),
+      h('div',{class:'sub'},h('span',{},num(e.actives)+' entreprises actives'),(e.jours?h('span',{},'· phase en cours depuis '+(e.plus?'plus de ':'')+e.jours+' jour'+(e.jours>1?'s':'')):null),
         h('span',{},'· prochain changement : '+d.toLocaleString('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})))))}
   if(a&&a.blague)kids.push(h('div',{class:'box joke'},h('h3',{},'😄 La blague du jour'),h('p',{},a.blague),h('small',{},a.blagueSource==='ia'?'écrite par l\'IA, sans méchanceté':'une blague maison')));
   $('#duo').replaceChildren(...kids);$('#duo').style.display=kids.length?'':'none'}
@@ -184,7 +184,7 @@ function drawRecs(){const R=DATA.records&&DATA.records[realm],P=R&&R[per];
   const boxes=REC.map(c=>{const l=P.cats[c[0]]||[];return h('div',{class:'box rec'},h('h3',{},c[1]+' '+c[2]),l.length?h('ol',{},l.map((x,i)=>h('li',{},h('span',{},['🥇','🥈','🥉'][i]),h('span',{class:'n',title:x.n},x.n),h('b',{},c[3](x.v))))):h('p',{class:'mut',style:'margin:0'},'Pas encore de données.'))});
   $('#recs').replaceChildren(...boxes)}
 function drawRealm(){$('#realm').replaceChildren(...['0','1'].map(r=>h('button',{class:r===realm?'on':'',onclick:()=>{realm=r;draw()}},DATA.realms[r].name)))}
-function draw(){drawRealm();drawTop();drawDuo();drawNews();drawRecs();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);
+function draw(){drawRealm();drawTop();drawDuo();drawNews();drawRecs();const R=DATA.realms[realm];$('#date').textContent=fdate(DATA.dates[realm]);$('#upd').textContent='Mis à jour le '+new Date(DATA.updated).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const get=COLS.find(c=>c[1]===sortKey)[2],q=filter.toLowerCase();
   const rows=R.rows.filter(r=>r.companyName.toLowerCase().includes(q)).sort((a,b)=>{const x=get(a),y=get(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,'fr'):x-y)*sortDir});
   $('#count').textContent=rows.length+' / '+R.rows.length+' entreprise(s)';
