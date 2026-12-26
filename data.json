@@ -1,6 +1,6 @@
 {
  "v": 3,
- "updated": "2026-12-26T11:41:04Z",
+ "updated": "2026-12-26T17:40:28Z",
  "dates": {
   "0": "2026-12-26T00:00:00Z",
   "1": "2026-12-26T00:00:00Z"
@@ -19617,7 +19617,7 @@
    "phase": "normal",
    "valeur": 2357161812239,
    "actives": 23804,
-   "obligations": null,
+   "obligations": 15826740000,
    "jours": 30,
    "plus": true,
    "valeurDiff": -8059094586,
