@@ -360,14 +360,16 @@ def ia_text(cands, day, recentes, deja=()):
         return None
     demande = {"date": day, "faits": {REALMS[int(r)]: [{"type": c["type"], "fait": c["texte"]} for c in cands[r]] for r in R01},
                "theme_blague": THEMES[_date.fromisoformat(day).toordinal() % len(THEMES)], "blagues_recentes": recentes, "textes_deja_publies": list(deja)}
-    body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 3000, "system": SYSTEM,
+    body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 16000, "system": SYSTEM,
             "messages": [{"role": "user", "content": json.dumps(demande, ensure_ascii=False)}]}
-    req = urllib.request.Request(os.environ.get("ANTHROPIC_URL", "https://api.anthropic.com/v1/messages"), data=json.dumps(body).encode(),
-                                 headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     info = ""
     for essai in range(2):
+        if essai:  # la réflexion du modèle compte dans max_tokens : au second essai, on s'en passe
+            body["thinking"] = {"type": "disabled"}
+        req = urllib.request.Request(os.environ.get("ANTHROPIC_URL", "https://api.anthropic.com/v1/messages"), data=json.dumps(body).encode(),
+                                     headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=240) as r:
                 resp = json.load(r)
             txt = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
             info = f"stop_reason={resp.get('stop_reason')} début={txt[:300]!r}"
@@ -711,7 +713,11 @@ def main():
     total = sum(len(raws[r]) for r in R01) or 1
     complet = sum(manque.values()) <= total * SEUIL_COMPLET
     mieux = sum(manque.values()) < sum((prev.get("manque") or {}).values() or [0])
-    change = force or not prev_ok or nouveau_jour or prev.get("listHash") != lh or mieux or recuperees or eco != prev.get("eco") or bool(retires)
+    pa = prev.get("actus") or {}
+    # l'IA a échoué plus tôt dans la journée : on retente aux passages suivants, trois fois au plus
+    retenter = bool(os.environ.get("ANTHROPIC_API_KEY", "").strip()) and pa.get("date") == day and pa.get("reprises", 0) < 3 and \
+        any(b.get("source") == "auto" for b in (pa.get("realms") or {}).values())
+    change = retenter or force or not prev_ok or nouveau_jour or prev.get("listHash") != lh or mieux or recuperees or eco != prev.get("eco") or bool(retires)
     if json.dumps(joueurs) != avant:
         save("joueurs.json", joueurs)
     if not change:
@@ -747,7 +753,8 @@ def main():
         old_jour = None
     else:
         old_jour = old
-    if old_jour and prev_ok and not force and not (complet and old_jour.get("partiel")):
+    refaire = force or not prev_ok or (complet and bool(old_jour) and bool(old_jour.get("partiel")))
+    if old_jour and not refaire and not retenter:
         actus = old_jour
     else:
         recentes = [h["blague"] for h in hist[:7] if h.get("blague")]
@@ -758,7 +765,13 @@ def main():
             blague = old_jour["blague"]  # la blague ne change pas en cours de journée
         actus = {"date": day, "realms": {}, "blague": blague or blague_du_jour(day), "blagueSource": "ia" if blague else "auto"}
         for r in R01:
-            actus["realms"][r] = dict(textes.get(r) or rules_text(cands[r]), source="ia" if r in textes else "auto")
+            garde = old_jour["realms"][r] if old_jour and not refaire else {}
+            if garde.get("source") == "ia":  # seule la partie ratée est refaite
+                actus["realms"][r] = garde
+            else:
+                actus["realms"][r] = dict(textes.get(r) or rules_text(cands[r]), source="ia" if r in textes else "auto")
+        if any(b["source"] == "auto" for b in actus["realms"].values()):
+            actus["reprises"] = (old_jour or {}).get("reprises", 0) + 1 if retenter and not refaire else 0
         if not complet:
             actus["partiel"] = True
     data["actus"], data["historique"] = actus, [h for h in hist if h.get("date") != day][:7]
