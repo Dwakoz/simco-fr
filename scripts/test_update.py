@@ -104,6 +104,13 @@ class Actus(unittest.TestCase):
         out = u.verifier_ia({"Magnats": bon, "Entrepreneurs": bon}, c)
         self.assertEqual(list(out), ["0"])
 
+    def test_ia_change_un_nombre(self):
+        c = {"0": [{"entreprise": "Alpha 2", "texte": "Alpha 2 gagne 4\u202f641 places, +6,53 millions $ (+3,01 %)."}] * 3, "1": []}
+        items = ["Alpha 2 avale 4 641 places", "Alpha 2 : +6,53 millions $", "Alpha 2 sprinte (+3,01 %)", "Alpha 2 gagne 4 700 places"]
+        out = u.verifier_ia({"Magnats": {"titre": "Alpha 2 prend 9 places", "items": items}}, c)
+        self.assertEqual(out["0"]["items"], items[:3])
+        self.assertEqual(out["0"]["titre"], "Les nouvelles du jour")
+
 
 if __name__ == "__main__":
     unittest.main()
