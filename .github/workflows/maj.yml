@@ -2,20 +2,20 @@ name: Mise à jour quotidienne
 
 on:
   schedule:
-    - cron: "17 5-16 * * *"        # tous les jours vers 7h (heure d'hiver française) / 8h (été)
+    - cron: "17 5-16 * * *"        # secours : le déclencheur principal est cron-job.org, toutes les heures
   workflow_dispatch:
     inputs:
       init_fr:
-        description: "Importer les entreprises pays = France (à faire une seule fois)"
+        description: "Importer les entreprises pays = France"
         type: boolean
         default: false
       force:
-        description: "Forcer la mise à jour même sans nouvelles données"
+        description: "Forcer la mise à jour et la republication"
         type: boolean
         default: false
   push:
     branches: [main]
-    paths: [index.html, ajouts.txt, joueurs.json]
+    paths: [index.html, ajouts.txt, retraits.txt, joueurs.json, "assets/**", "scripts/**", ".github/workflows/maj.yml"]
 
 concurrency:
   group: maj-site
@@ -24,13 +24,23 @@ concurrency:
 jobs:
   maj:
     runs-on: ubuntu-latest
+    timeout-minutes: 200
     permissions:
       contents: write
+    outputs:
+      publier: ${{ steps.enregistrer.outputs.publier }}
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Vérifier les calculs
+        run: python scripts/test_update.py
       - name: Récupérer les données et écrire les actus
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -42,21 +52,37 @@ jobs:
           [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
           python scripts/update.py $ARGS
       - name: Enregistrer les changements
+        id: enregistrer
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
         run: |
           git config user.name "simco-bot"
           git config user.email "simco-bot@users.noreply.github.com"
+          PUBLIER=false
+          if [ "$EVENEMENT" = "push" ] || [ "$FORCE" = "true" ]; then PUBLIER=true; fi
           git add -A
-          git diff --cached --quiet || (git commit -m "Mise à jour $(date -u +%F)" && git push)
+          if ! git diff --cached --quiet; then
+            PUBLIER=true
+            git commit -q -m "Mise à jour $(date -u +%F)"
+            for i in 1 2 3; do
+              if git push; then break; fi
+              if [ "$i" = 3 ]; then echo "Envoi impossible après 3 essais"; exit 1; fi
+              git pull --rebase
+            done
+          fi
+          echo "publier=$PUBLIER" >> "$GITHUB_OUTPUT"
       - name: Préparer le site
-        run: |
-          mkdir _site
-          cp index.html data.json _site/
+        if: steps.enregistrer.outputs.publier == 'true'
+        run: python scripts/build_site.py
       - uses: actions/upload-pages-artifact@v3
+        if: steps.enregistrer.outputs.publier == 'true'
         with:
           path: _site
 
   deploy:
     needs: maj
+    if: needs.maj.outputs.publier == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
