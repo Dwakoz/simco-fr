@@ -111,6 +111,15 @@ class Actus(unittest.TestCase):
         self.assertEqual(out["0"]["items"], items[:3])
         self.assertEqual(out["0"]["titre"], "Les nouvelles du jour")
 
+    def test_depassement_oublie(self):
+        c = {"0": [{"type": "depassement", "entreprise": "Alpha", "battu": "Bravo", "emoji": "⚔️", "texte": "Alpha dépasse Bravo."}] * 3, "1": []}
+        bloc = lambda *i: u.verifier_ia({"Magnats": {"titre": "T", "items": list(i)}}, c)["0"]["items"]
+        self.assertIn("⚔️ Alpha dépasse Bravo.", bloc("Alpha monte", "Alpha brille", "Alpha fonce"))
+        self.assertEqual(len(bloc("Alpha déborde Bravo", "Alpha brille", "Alpha fonce")), 3)
+
+    def test_baisse_sans_signe(self):
+        self.assertEqual(u.perte(-6530000, -0.0301), "6,53 millions $ de moins (3,01 %)")
+
 
 if __name__ == "__main__":
     unittest.main()

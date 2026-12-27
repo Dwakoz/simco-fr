@@ -230,6 +230,11 @@ def fpct(p):
     return "" if p is None else f" ({p * 100:+.2f} %)".replace(".", ",")
 
 
+def perte(v, p):
+    """Baisse écrite sans signe : « 6,53 millions $ de moins (3,01 %) »."""
+    return f"{argent(abs(v))} de moins" + ("" if p is None else f" ({abs(p) * 100:.2f} %)".replace(".", ","))
+
+
 def rang(n):
     return "1er" if n == 1 else f"{fm(n)}e"
 
@@ -257,19 +262,21 @@ def candidates(rows, dep, chef, noms):
         add("nouveau_leader", lead, "👑", lambda r, n: f"{n} prend la tête des joueurs français devant {clean(noms.get(chef, '?'))}, avec {argent(r['companyValue'])}.")
     else:
         add("leader", lead, "👑", lambda r, n: f"{n} reste en tête des joueurs français avec {argent(r['companyValue'])}.")
+    for c, battus in dep[:2]:
+        row = next((r for r in rows if str(r["companyId"]) == c), None)
+        add("depassement", row, "⚔️", lambda r, n, battus=battus: f"{n} dépasse {clean(noms.get(battus[0], '?'))} et devient {rang(r['frRank'])} français.")
+        if row:
+            out[-1]["battu"] = clean(noms.get(battus[0], "?"))
     add("valeur_hausse", top(actifs, "companyValueDiff"), "📈", lambda r, n: f"{n} signe la plus forte hausse de valeur : +{argent(r['companyValueDiff'])}{fpct(r['companyValuePctChange'])}, soit {argent(r['companyValue'])}.")
-    add("valeur_baisse", top(actifs, "companyValueDiff", False), "📉", lambda r, n: f"{n} subit la plus forte baisse de valeur : {argent(r['companyValueDiff'])}{fpct(r['companyValuePctChange'])}, soit {argent(r['companyValue'])}.")
+    add("valeur_baisse", top(actifs, "companyValueDiff", False), "📉", lambda r, n: f"{n} connaît la plus forte baisse de valeur : {perte(r['companyValueDiff'], r['companyValuePctChange'])}, et passe à {argent(r['companyValue'])}.")
     eva = [r for r in actifs if r["evaRank"]]
     add("eva_hausse", top(eva, "evaRankDiff"), "🏅", lambda r, n: f"{n} gagne {pl(r['evaRankDiff'])} au rang EVA et passe {rang(r['evaRank'])}.")
     add("eva_baisse", top(eva, "evaRankDiff", False), "🔻", lambda r, n: f"{n} perd {pl(r['evaRankDiff'])} au rang EVA et passe {rang(r['evaRank'])}.")
     add("immobilier_hausse", top(actifs, "buildingsValueDiff"), "🏗️", lambda r, n: f"{n} investit le plus dans l'immobilier : +{argent(r['buildingsValueDiff'])}{fpct(r['buildingsValuePctChange'])}.")
-    add("immobilier_baisse", top(actifs, "buildingsValueDiff", False), "🏚️", lambda r, n: f"{n} réduit le plus son immobilier : {argent(r['buildingsValueDiff'])}{fpct(r['buildingsValuePctChange'])}.")
+    add("immobilier_baisse", top(actifs, "buildingsValueDiff", False), "🏚️", lambda r, n: f"{n} réduit le plus son immobilier : {perte(r['buildingsValueDiff'], r['buildingsValuePctChange'])}.")
     add("niveaux_hausse", top(actifs, "workersDiff", True, 99), "👷", lambda r, n: f"{n} ajoute le plus de niveaux de bâtiments : +{fm(r['workersDiff'] / 100)}, soit {fm(r['workers'] / 100)} au total.")
     add("brevets_hausse", top(actifs, "patentsValueDiff"), "💡", lambda r, n: f"{n} fait le plus progresser ses brevets : +{argent(r['patentsValueDiff'])}.")
     add("obligations_hausse", top(actifs, "bondsSoldDiff"), "💵", lambda r, n: f"{n} vend le plus d'obligations : +{argent(r['bondsSoldDiff'])}.")
-    for c, battus in dep[:2]:
-        row = next((r for r in rows if str(r["companyId"]) == c), None)
-        add("depassement", row, "⚔️", lambda r, n: f"{n} dépasse {clean(noms.get(battus[0], '?'))} et devient {rang(r['frRank'])} français.")
     return out
 
 
@@ -284,7 +291,15 @@ STYLE
 - Reformule vraiment chaque fait avec le vocabulaire du sport : échappée, sprint, remontée, peloton, maillot jaune, podium, coup d'accélérateur, passage à vide. Ne recopie pas la tournure du fait fourni.
 - Varie : une image différente par texte, des débuts de phrase différents, au plus deux points d'exclamation par royaume.
 - L'image habille le fait, elle ne le remplace pas : on doit comprendre tout de suite s'il s'agit de valeur, de rang EVA, d'immobilier, de niveaux, de brevets ou d'obligations.
-- Exemple. Fait : « Exemple SA gagne 120 places au rang EVA et passe 850e. » Texte : « 🚴 Quelle remontée d'Exemple SA ! 120 places avalées au rang EVA, et la voilà 850e. »
+- S'il y a un fait « depassement », raconte-en au moins un comme un duel, en nommant les deux entreprises et la place gagnée.
+- Une baisse s'écrit sans signe moins : « cède 3 millions $ », jamais « perd -3 millions $ ».
+- Ne reprends ni les tournures des exemples ci-dessous, ni celles des « textes_deja_publies » : trouve d'autres images et d'autres débuts de phrase.
+
+EXEMPLES DE TON (entreprises inventées, à ne jamais recopier)
+- « 🥊 Duel serré pour la 40e place française : Moulin Bleu déborde Atelier Nord dans le dernier virage. »
+- « 🌊 Belle vague pour Port-Lune, qui surfe jusqu'à la 850e place EVA après un bond de 120 places. »
+- « 🩹 Journée sans jambes pour Verger & Fils : 2,10 millions $ cédés (1,20 %), mais encore 170 millions $ en réserve. »
+- « 🧱 Côté chantier, Brique d'Or met tout le monde d'accord avec 900 000 $ d'immobilier en plus. »
 
 RÈGLES
 - N'utilise QUE les faits fournis : n'invente aucun nom, chiffre, cause ou commentaire sur la stratégie d'un joueur. Reprends chaque nombre et son unité exactement comme dans le fait, sans l'arrondir, et n'ajoute aucun autre nombre. Écris le nom des entreprises exactement.
@@ -330,18 +345,21 @@ def verifier_ia(j, cands):
         titre = clean(bloc.get("titre") or "", 90).strip()
         if nombres(titre) - connus:
             titre = "Les nouvelles du jour"
+        dep = [c for c in cands[r] if c.get("type") == "depassement"]
+        if dep and not any(c["entreprise"] in x and c["battu"] in x for c in dep for x in items):
+            items.insert(1, f"{dep[0]['emoji']} {dep[0]['texte']}")  # oublié par l'IA : on garde la phrase toute faite
         if titre and len(items) >= min(3, len(cands[r])):
             out[r] = {"titre": titre, "items": items}
     return out
 
 
-def ia_text(cands, day, recentes):
+def ia_text(cands, day, recentes, deja=()):
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         log("Pas de clé ANTHROPIC_API_KEY : texte automatique")
         return None
     demande = {"date": day, "faits": {REALMS[int(r)]: [{"type": c["type"], "fait": c["texte"]} for c in cands[r]] for r in R01},
-               "theme_blague": THEMES[_date.fromisoformat(day).toordinal() % len(THEMES)], "blagues_recentes": recentes}
+               "theme_blague": THEMES[_date.fromisoformat(day).toordinal() % len(THEMES)], "blagues_recentes": recentes, "textes_deja_publies": list(deja)}
     body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 3000, "system": SYSTEM,
             "messages": [{"role": "user", "content": json.dumps(demande, ensure_ascii=False)}]}
     req = urllib.request.Request(os.environ.get("ANTHROPIC_URL", "https://api.anthropic.com/v1/messages"), data=json.dumps(body).encode(),
@@ -733,7 +751,8 @@ def main():
         actus = old_jour
     else:
         recentes = [h["blague"] for h in hist[:7] if h.get("blague")]
-        res = ia_text(cands, day, recentes)
+        derniers = [b for b in (old_jour, *hist[:2]) if b and b.get("realms")]
+        res = ia_text(cands, day, recentes, [t for b in derniers for x in b["realms"].values() for t in x["items"]])
         textes, blague = res or ({}, "")
         if old_jour and prev_ok and old_jour.get("blagueSource") == "ia":
             blague = old_jour["blague"]  # la blague ne change pas en cours de journée
