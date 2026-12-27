@@ -1,16 +1,25 @@
 # Les Français de SimCompanies
 
-Le classement quotidien des joueurs français de [SimCompanies](https://www.simcompanies.com), avec les nouvelles du jour : qui a le plus progressé en valeur d'entreprise, en rang EVA, en immobilier, etc.
+Le classement quotidien des joueurs français de [SimCompanies](https://www.simcompanies.com), avec les nouvelles du jour, les dépassements, les records et une fiche pour chaque entreprise.
 
 **Le site : https://dwakoz.github.io/simco-fr/**
 
+![Aperçu du site](assets/apercu.png)
+
+## Ce qu'on y trouve
+- Le classement complet des royaumes Magnats et Entrepreneurs : valeur, rang EVA, immobilier, niveaux, brevets, obligations.
+- La fiche de chaque entreprise, avec ses courbes sur un an et ses records personnels.
+- Un comparateur, jusqu'à trois entreprises à la fois.
+- Les records de la semaine, du mois et de l'année.
+
 ## Comment ça marche
-- Chaque matin, les chiffres sont récupérés automatiquement et le site est mis à jour.
-- Les « nouvelles du jour » sont rédigées par une IA (Claude) à partir des variations calculées, sans rien inventer. Si l'IA n'est pas disponible, un texte automatique prend le relais.
-- Les royaumes Magnats et Entrepreneurs sont suivis séparément.
+- Les chiffres sont récupérés automatiquement chaque jour, dès que SimcoTools les publie.
+- Les « nouvelles du jour » sont rédigées par une IA (Claude) à partir de faits déjà calculés. Si l'IA n'est pas disponible, un texte automatique prend le relais.
+- Un joueur absent du classement du jour garde sa place en grisé pendant 30 jours, avec sa dernière valeur connue.
+- Quand une entreprise n'a pas l'ancienneté demandée, le record indique sa durée réelle. L'historique du rang EVA commence en juillet 2026.
 
 ## Données
-Toutes les données viennent de l'API publique de [SimcoTools](https://simcotools.com), que je remercie. Seules des informations déjà publiques sur les entreprises sont affichées (nom, valeur, rangs, immobilier, niveaux, brevets, obligations).
+Toutes les données viennent de l'API publique de [SimcoTools](https://simcotools.com), que je remercie. Seules des informations déjà publiques sur les entreprises sont affichées.
 
 ## Avertissement
 Site de fan, gratuit, **non affilié à SimCompanies**.
