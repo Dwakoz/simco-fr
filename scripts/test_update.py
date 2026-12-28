@@ -120,6 +120,51 @@ class Actus(unittest.TestCase):
     def test_baisse_sans_signe(self):
         self.assertEqual(u.perte(-6530000, -0.0301), "6,53 millions $ de moins (3,01 %)")
 
+    def test_faits_limites_si_incomplet(self):
+        rows = [ligne(1, "Un", frRank=1, companyValueDiff=5, evaRank=3, evaRankDiff=9, buildingsValueDiff=7)]
+        types = lambda ok: {c["type"] for c in u.candidates(rows, [], None, {}, ok)}
+        self.assertIn("eva_hausse", types(True))
+        self.assertEqual(types(False), {"leader", "valeur_hausse"})
+
+
+class Semaine(unittest.TestCase):
+    def test_cap_annonce_une_seule_fois(self):
+        jours = {f"2026-12-0{i}": {1: 9.5e6, 2: 1e6} for i in (1, 2, 3)}
+        noms = {"1": "A", "2": "B"}
+        cap = lambda s, d: [x["t"] for x in u.paliers(s, "0", d, noms, {"1": 1, "2": 2}, {"1": 0, "2": 0})]
+        jours["2026-12-04"] = {1: 10.1e6, 2: 1e6}
+        self.assertEqual(cap(suivi_de(jours), "2026-12-04"), ["franchit le cap de 10 millions $"])
+        jours.update({"2026-12-05": {1: 9.9e6, 2: 1e6}, "2026-12-06": {1: 10.2e6, 2: 1e6}})
+        self.assertEqual(cap(suivi_de(jours), "2026-12-06"), [])
+
+    def test_bilan(self):
+        self.assertEqual((u.lundi("2026-12-28"), u.lundi("2027-01-03")), ("2026-12-28", "2026-12-28"))
+        s = suivi_de({"2026-12-21": {1: 100e6, 2: 90e6}, "2026-12-28": {1: 95e6, 2: 120e6}})
+        faits, t = u.faits_semaine(s, "0", "2026-12-28", {"1": "A", "2": "B"})
+        d = {f["type"]: f["texte"] for f in faits}
+        self.assertEqual((t["valeur"], t["ecart"], t["hausses"]), (215e6, 25e6, 1))
+        self.assertIn("B prend la première place française à A", d["leader"])
+        self.assertIn("5,00 millions $ de moins (5,00 %)", d["baisse"])
+
+
+class Economie(unittest.TestCase):
+    def lancer(self, publies):
+        raw = [{"companyId": i, "rank": i + 1, "fetched": False} for i in range(100)]
+        appels = []
+
+        def faux(path, params=None):
+            i = int(path.split("/")[4])
+            appels.append(i)
+            return {"history": [{"date": "2026-12-02", "fetched": i in publies, "evaRank": 1}]}
+        with mock.patch.object(u, "get", faux):
+            return u.fill_missing(0, raw, "2026-12-02", {}), len(appels)
+
+    def test_s_arrete_apres_les_publies(self):
+        self.assertEqual(self.lancer(set(range(30))), (70, 30 + u.SERIE_VIDE + 2))
+
+    def test_continue_si_la_fin_est_publiee(self):
+        self.assertEqual(self.lancer({5, 98, 99}), (97, 100))
+
 
 if __name__ == "__main__":
     unittest.main()
