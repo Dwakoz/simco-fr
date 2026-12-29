@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les Français de SimCompanies · classement du jour</title>
-<meta name="description" content="Le classement quotidien des joueurs français de SimCompanies : valeur, rang EVA, records, nouvelles du jour et fiche de chaque entreprise.">
+<title>Les Francophones de SimCompanies · classement du jour</title>
+<meta name="description" content="Le classement quotidien des joueurs francophones de SimCompanies : valeur, rang EVA, records, nouvelles du jour et fiche de chaque entreprise.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f1430">
@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 5 15 13 25 13 37 5 35 24C33 34 27 38 20 38 13 38 7 34 5 24Z' fill='%23e07a2f'/%3E%3Cpath d='M3 5 11 11 8 18ZM37 5 29 11 32 18Z' fill='%237a3410'/%3E%3Cpath d='M20 38C15 38 11 34 11 28L20 32 29 28C29 34 25 38 20 38Z' fill='%23f6ead0'/%3E%3Ccircle cx='14' cy='23' r='2' fill='%23121733'/%3E%3Ccircle cx='26' cy='23' r='2' fill='%23121733'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Les Français de SimCompanies">
-<meta property="og:description" content="Le classement du jour, les records et les nouvelles des joueurs français.">
+<meta property="og:title" content="Les Francophones de SimCompanies">
+<meta property="og:description" content="Le classement du jour, les records et les nouvelles des joueurs francophones.">
 <meta property="og:url" content="https://dwakoz.github.io/simco-fr/">
 <meta property="og:image" content="https://dwakoz.github.io/simco-fr/assets/apercu.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -94,7 +94,7 @@ th.c0,td.c0{position:sticky;left:0;width:62px;min-width:62px;text-align:center}t
 td.c0,td.c1{z-index:1}thead th.c0,thead th.c1{z-index:3}
 td.c1>span{display:flex;gap:8px;align-items:baseline}.ext{color:var(--mut);text-decoration:none}.ext:hover{color:var(--gold)}
 tr.vu td{color:var(--mut)}tr.vu .lk{color:var(--mut);font-style:italic}.vutag{font-size:11.5px;color:var(--mut)}
-.pill{padding:2px 8px;border-radius:7px;font-weight:600;white-space:nowrap}.pill.up{background:var(--upbg)}.pill.down{background:var(--downbg)}
+.flag{flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18);vertical-align:-1px}td.c1 .flag{align-self:center}.pill{padding:2px 8px;border-radius:7px;font-weight:600;white-space:nowrap}.pill.up{background:var(--upbg)}.pill.down{background:var(--downbg)}
 .fr{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 7px;border-radius:8px;font-weight:800;color:var(--mut);background:rgba(255,255,255,.06)}
 .m1{background:#e3b63c;color:#2a1d00}.m2{background:#c5cbdc;color:#1c2234}.m3{background:#d18a50;color:#2a1300}
 .empty{padding:36px;text-align:center;color:var(--mut)}
@@ -121,7 +121,7 @@ dialog::backdrop{background:rgba(5,8,22,.75)}
  .recs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 6px}.rec{flex:0 0 84%;scroll-snap-align:center}
  .search,.search input{width:100%}.cols{display:none}
  .wrap{overflow:visible;max-height:none;border-radius:10px}table{table-layout:fixed}thead .g{display:none}thead th,thead th.c0,thead th.c1{top:var(--nav);position:sticky;left:auto}
- th,td{padding:9px 6px}th.c0,td.c0{width:48px;min-width:0}th.c1,td.c1{left:auto;max-width:none;border-right:0}td.c0,td.c1{position:static}td.c1>span{flex-wrap:wrap;gap:0 6px}
+ th,td{padding:9px 6px}th.c0,td.c0{width:48px;min-width:0}th.c1,td.c1{left:auto;max-width:none;border-right:0}td.c0,td.c1{position:static}td.c1>span{flex-wrap:wrap;gap:0 6px}td.c1 .flag+.lk{max-width:calc(100% - 26px)}
  .fr{min-width:30px;padding:0 5px}th.kv,td.kv{width:86px}th.kp,td.kp{width:80px}.ext{display:none}.fi{padding:16px 14px 20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -130,7 +130,7 @@ dialog::backdrop{background:rgba(5,8,22,.75)}
 <body>
 <a class="skip" href="#classement">Aller au classement</a>
 <header><div class="brand"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 5 L15 13 L25 13 L37 5 L35 24 C33 34 27 38 20 38 C13 38 7 34 5 24Z" fill="#e07a2f"/><path d="M3 5 L11 11 L8 18Z M37 5 L29 11 L32 18Z" fill="#7a3410"/><path d="M20 38 C15 38 11 34 11 28 L20 32 L29 28 C29 34 25 38 20 38Z" fill="#f6ead0"/><circle cx="14" cy="23" r="1.9" fill="#121733"/><circle cx="26" cy="23" r="1.9" fill="#121733"/></svg>
-<div><h1>Les Français de SimCompanies</h1><small>le classement du jour, sans chichis</small></div></div>
+<div><h1>Les Francophones de SimCompanies</h1><small>le classement du jour, sans chichis</small></div></div>
 <div class="right"><div class="date" id="date"></div><div class="seg" id="realm" role="group" aria-label="Royaume"></div></div></header>
 <nav aria-label="Sections"><a href="#accueil">Podium</a><a href="#nouvelles">Nouvelles</a><a href="#bilan">Bilan</a><a href="#mouvements">Mouvements</a><a href="#records">Records</a><a href="#classement">Classement</a><a href="#comparer">Comparer</a></nav>
 <main>
@@ -162,6 +162,11 @@ const cls=v=>v>0?'up pill':v<0?'down pill':'mut',sg=(v,f)=>v==null?h('span',{cla
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const rk=n=>n===1?'1er':num(n)+'e',pls=(n,m)=>num(n)+' '+m+(n>1?'s':'');
 const DAY=864e5,D=s=>new Date(s.slice(0,10)+'T00:00:00Z'),fdate=(d,o={day:'numeric',month:'long',year:'numeric'})=>(d instanceof Date?d:D(d)).toLocaleDateString('fr-FR',{timeZone:'UTC',...o});
+const PAYS={FR:'France',BE:'Belgique',CH:'Suisse',LU:'Luxembourg',MC:'Monaco'};
+// Drapeaux dessinés : Windows n'affiche pas les drapeaux en emoji.
+function flag(p){const B={FR:['v','#2a4db0','#fff','#e0384a'],BE:['v','#111','#f7d13e','#e0384a'],LU:['h','#e0384a','#fff','#3fa9e0'],MC:['h','#e0384a','#fff']}[p];if(!PAYS[p])return null;
+  const k=B?B.slice(1).map((c,i,a)=>B[0]==='v'?sv('rect',{x:i*18/a.length,width:18/a.length,height:12,fill:c}):sv('rect',{y:i*12/a.length,width:18,height:12/a.length,fill:c})):[sv('rect',{width:18,height:12,fill:'#d8232f'}),sv('path',{d:'M7.7 2.5h2.6v2.2h2.2v2.6h-2.2v2.2H7.7V7.3H5.5V4.7h2.2z',fill:'#fff'})];
+  return sv('svg',{class:'flag',viewBox:'0 0 18 12',width:18,height:12,role:'img','aria-label':PAYS[p]},sv('title',{},PAYS[p]),k)}
 const slug=n=>encodeURIComponent(String(n).trim().replace(/\s+/g,'-')),jeu=r=>`https://www.simcompanies.com/company/${realm}/${slug(r.companyName)}`;
 const seg=(sel,opts,cur,on)=>put(sel,opts.map(([k,t])=>h('button',{type:'button','aria-pressed':String(k===cur),onclick:()=>on(k)},t)));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -209,7 +214,7 @@ function drawTop(){const R=ROWS[realm],act=R.filter(r=>!r.vu),ina=R.length-act.l
   put('#date',h('b',{},'Chiffres du '+fdate(DATA.dates[realm]||DATA.updated)),h('br'),'Mis à jour le '+new Date(DATA.updated).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));
   const m=(DATA.manque||{})[realm]||0;put('#warn',m>R.length*.02?h('p',{class:'warn'},`⏳ SimcoTools n'a pas encore publié tous les détails du jour pour ${pls(m,'entreprise')} : ils arriveront automatiquement.`):null);
   put('#kpis',k('Joueurs classés',[num(R.length),ina?h('span',{class:'mut',style:'font-size:13px;font-weight:400'},` dont ${pls(ina,'inactif')}`):null]),k('Valeur cumulée',big(tot)),k('En hausse',h('span',{class:'up'},'▲ '+num(act.filter(r=>r.companyValueDiff>0).length))),k('En baisse',h('span',{class:'down'},'▼ '+num(act.filter(r=>r.companyValueDiff<0).length))));
-  put('#podium',R.slice(0,3).map((r,i)=>h('div',{class:'pod',style:'--m:'+['#f2c14e','#c5cbdc','#e09a62'][i]},h('div',{class:'medal'},['🥇','🥈','🥉'][i]+' '+rk(i+1)+' français'),h('div',{class:'nm'},name(r.companyId,r.companyName)),h('div',{class:'val'},money(r.companyValue)),
+  put('#podium',R.slice(0,3).map((r,i)=>h('div',{class:'pod',style:'--m:'+['#f2c14e','#c5cbdc','#e09a62'][i]},h('div',{class:'medal'},['🥇','🥈','🥉'][i]+' '+rk(i+1)+' francophone'),h('div',{class:'nm'},name(r.companyId,r.companyName),' ',flag(r.pays)),h('div',{class:'val'},money(r.companyValue)),
     h('div',{class:'sub'},r.vu?'Inactif depuis le '+fdate(r.vu,{day:'numeric',month:'long'}):[h('span',{},'Rang mondial ',h('b',{},num(r.rank))),r.rankDiff?sg(r.rankDiff,num):null,h('span',{},'· sur 24 h'),sg(r.companyValueDiff,money)]))));
   const e=(DATA.eco||{})[realm],a=DATA.actus,duo=[];
   if(e){const p=PHASES[e.phase]||['📊',e.phase||'Phase non communiquée'],j=e.depuis?Math.floor((Date.now()-new Date(e.depuis))/DAY):null,c=h('div',{class:'chart'});
@@ -224,7 +229,7 @@ const bloc=(a)=>a.realms?a.realms[realm]:a;
 const cartes=l=>l.map(x=>{const m=x.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)\s*/u);return h('div',{class:'item'},h('div',{class:'ico','aria-hidden':'true'},m?m[1]:'📰'),h('p',{},m?x.slice(m[0].length):x))});
 function drawBilan(){const L=(DATA.bilans||[]).filter(b=>b.realms[realm]&&b.realms[realm].items.length);$('#bilan').hidden=!L.length;$('nav a[href="#bilan"]').hidden=!L.length;if(!L.length)return;
   const sem=b=>`Semaine du ${fdate(b.du,{day:'numeric',month:'long'})} au ${fdate(b.au)}`,un=b=>{const r=b.realms[realm],t=r.total,c=h('button',{type:'button',class:'btn',onclick:()=>navigator.clipboard?.writeText([`${sem(b)} · ${DATA.realms[realm].name}`,r.titre,'',...r.items,'',location.origin+location.pathname].join('\n')).then(()=>{c.textContent='Bilan copié ✓'}).catch(()=>{c.textContent='Copie impossible'})},'Copier le bilan');
-    return[h('div',{class:'bilt'},h('b',{class:'t'},r.titre),h('span',{class:'mut'},sem(b)+(r.source==='ia'?' · rédigé par IA':'')),c),t?h('p',{class:'note'},'Ensemble, les Français pèsent ',h('b',{},big(t.valeur)),' : ',sg(t.ecart,big),t.pct!=null?` (${pct(t.pct)})`:'',` sur la semaine, avec ${num(t.hausses)} joueurs en hausse sur ${num(t.joueurs)}.`):null,h('div',{class:'news'},cartes(r.items))]};
+    return[h('div',{class:'bilt'},h('b',{class:'t'},r.titre),h('span',{class:'mut'},sem(b)+(r.source==='ia'?' · rédigé par IA':'')),c),t?h('p',{class:'note'},`Ensemble, ${b.groupe?'les francophones':'les Français'} pèsent `,h('b',{},big(t.valeur)),' : ',sg(t.ecart,big),t.pct!=null?` (${pct(t.pct)})`:'',` sur la semaine, avec ${num(t.hausses)} joueurs en hausse sur ${num(t.joueurs)}.`):null,h('div',{class:'news'},cartes(r.items))]};
   put('#bil',un(L[0]),L.length>1?h('details',{class:'old'},h('summary',{},'Les semaines précédentes'),L.slice(1).map(b=>h('div',{class:'day'},un(b)))):null)}
 function drawNews(){const a=DATA.actus,b=a&&bloc(a);if(!b){put('#newshead');put('#news',h('p',{class:'mut'},'Les nouvelles arrivent avec la prochaine mise à jour.'));put('#old');return}
   put('#newshead',b.titre!=='Les nouvelles du jour'?h('b',{},b.titre):null,h('span',{},fdate(a.date)+(b.source==='ia'?' · rédigé par IA':' · rédigé automatiquement')));
@@ -233,7 +238,7 @@ function drawNews(){const a=DATA.actus,b=a&&bloc(a);if(!b){put('#newshead');put(
   const H=(DATA.historique||[]).map(j=>[j.date,bloc(j)]).filter(j=>j[1]&&j[1].items.length);
   put('#old',H.length?h('details',{class:'old'},h('summary',{},'Les jours précédents'),H.map(([d,j])=>h('div',{class:'day'},h('b',{},fdate(d)+(j.titre!=='Les nouvelles du jour'?' · '+j.titre:'')),h('ul',{},j.items.map(x=>h('li',{},x)))))):null)}
 function drawMoves(){const M=(DATA.mouvements||{})[realm]||[];const li=M.map(m=>h('li',{},h('span',{class:'fr'},m.rang),h('span',{class:'t'},name(m.id,m.n),' dépasse '+(m.nb>m.battus.length?m.battus.join(', ')+` et ${pls(m.nb-m.battus.length,'autre')}`:m.battus.length>1?m.battus.slice(0,-1).join(', ')+' et '+m.battus.at(-1):m.battus[0]))));
-  put('#moves',li.length?[h('ul',{class:'moves'},li.slice(0,6)),li.length>6?h('details',{class:'old'},h('summary',{},`Voir ${li.length-6>1?'les':'l\'autre'} ${li.length-6>1?(li.length-6)+' suivants':''}`),h('ul',{class:'moves'},li.slice(6))):null]:h('p',{class:'mut'},'Aucun dépassement entre joueurs français aujourd\'hui.'));
+  put('#moves',li.length?[h('ul',{class:'moves'},li.slice(0,6)),li.length>6?h('details',{class:'old'},h('summary',{},`Voir ${li.length-6>1?'les':'l\'autre'} ${li.length-6>1?(li.length-6)+' suivants':''}`),h('ul',{class:'moves'},li.slice(6))):null]:h('p',{class:'mut'},'Aucun dépassement entre joueurs francophones aujourd\'hui.'));
   const P=(DATA.paliers||{})[realm]||[];put('#pal',P.length?h('ul',{class:'moves'},P.map(p=>h('li',{},h('span',{'aria-hidden':'true'},p.e),h('span',{class:'t'},name(p.id,p.n),' '+p.t)))):h('p',{class:'mut'},'Aucun palier franchi aujourd\'hui.'))}
 const REC=[['valeur','💰 Hausse de valeur',v=>'+'+big(v)],['valeurPct','📈 Hausse en %',v=>'+'+dec(v*100,1)+' %'],['eva','🏅 Progression au rang EVA',v=>'+'+pls(v,'place')],['immobilier','🏗️ Investissement immobilier',v=>'+'+big(v)],['niveaux','👷 Niveaux gagnés',v=>'+'+num(v)]];
 function drawRecs(){seg('#tabs',[['semaine','Semaine'],['mois','Mois'],['annee','Année']],per,k=>{per=k;drawRecs()});const P=((DATA.records||{})[realm]||{})[per];
@@ -245,8 +250,8 @@ function drawRecs(){seg('#tabs',[['semaine','Semaine'],['mois','Mois'],['annee',
 const GR=[['rang','Rang mondial'],['valeur','Valeur de l\'entreprise'],['eva','Rang EVA'],['immo','Immobilier'],['niv','Niveaux'],['brev','Brevets'],['obl','Obligations']];
 const trio=(g,a,f)=>[{g,t:'Valeur',k:a,c:r=>f(r[a])},{g,t:'Écart',k:a+'Diff',c:r=>sg(r[a+'Diff'],f)},{g,t:'Variation',k:a+'PctChange',c:r=>sg(r[a+'PctChange'],v=>dec(v*100,2)+' %')}];
 const lv=v=>v==null?'—':num(v/100);
-const COLS=[{t:'FR',k:'frRank',cl:'c0',c:r=>h('span',{class:'fr'+(r.frRank<=3?' m'+r.frRank:'')},r.frRank)},
- {t:'Entreprise',k:'companyName',cl:'c1',c:r=>h('span',{},h('a',{class:'ext',href:jeu(r),target:'_blank',rel:'noopener noreferrer','aria-label':'Voir '+r.companyName+' dans le jeu',title:'Voir dans le jeu',onclick:e=>e.stopPropagation()},'↗'),name(r.companyId,r.companyName),r.vu?h('span',{class:'vutag'},'inactif depuis le '+fdate(r.vu,{day:'numeric',month:'short'})):null)},
+const COLS=[{t:'#',k:'frRank',cl:'c0',c:r=>h('span',{class:'fr'+(r.frRank<=3?' m'+r.frRank:'')},r.frRank)},
+ {t:'Entreprise',k:'companyName',cl:'c1',c:r=>h('span',{},h('a',{class:'ext',href:jeu(r),target:'_blank',rel:'noopener noreferrer','aria-label':'Voir '+r.companyName+' dans le jeu',title:'Voir dans le jeu',onclick:e=>e.stopPropagation()},'↗'),flag(r.pays),name(r.companyId,r.companyName),r.vu?h('span',{class:'vutag'},'inactif depuis le '+fdate(r.vu,{day:'numeric',month:'short'})):null)},
  {g:'rang',t:'Rang',k:'rank',c:r=>num(r.rank)},{g:'rang',t:'Écart',k:'rankDiff',c:r=>sg(r.rankDiff,num)},
  ...trio('valeur','companyValue',money),{g:'eva',t:'Rang',k:'evaRank',c:r=>num(r.evaRank)},{g:'eva',t:'Écart',k:'evaRankDiff',c:r=>sg(r.evaRank?r.evaRankDiff:null,num)},
  ...trio('immo','buildingsValue',money),...trio('niv','workers',lv),...trio('brev','patentsValue',money),...trio('obl','bondsSold',money)];
@@ -266,7 +271,7 @@ function filterRows(){const n=norm(q);let c=0;for(const[tr,t]of trs){const ok=t.
 /* ---------- fiche et comparateur ---------- */
 const cacheF={};
 const getFiche=id=>{const u=`fiches/${realm}/${id}.json`;return cacheF[u]||(cacheF[u]=fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cacheF[u];return null}))};
-const MET=[['v','Valeur',big],['f','Rang français',num],['e','Rang EVA',num],['b','Immobilier',big],['n','Niveaux',num]],RANGE=[[30,'30 jours'],[90,'3 mois'],[365,'1 an']];
+const MET=[['v','Valeur',big],['f','Rang francophone',num],['e','Rang EVA',num],['b','Immobilier',big],['n','Niveaux',num]],RANGE=[[30,'30 jours'],[90,'3 mois'],[365,'1 an']];
 const rangFmt=(k,f)=>k==='f'||k==='e'?v=>rk(Math.round(v)):f;
 // Aligne une fiche sur les n derniers jours finissant à la date du classement.
 function fenetre(F,k,n){const fin=D(DATA.dates[realm]),d0=D(F.d0),out=[];for(let i=n-1;i>=0;i--){const j=Math.round((fin-d0)/DAY)-i;out.push(j>=0?F[k][j]??null:null)}return out}
@@ -277,7 +282,7 @@ $('#dlg').addEventListener('close',()=>{if(fiche){fiche=null;writeHash()}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeFiche()});
 async function drawFiche(){const id=fiche,r=rowOf(id),d=$('#dlg');if(!r)return;const st=(l,v,x)=>h('div',{class:'stat'},h('small',{},l),h('b',{},v),x);
   const cib=h('div',{class:'box cible'},h('span',{class:'mut'},'Calcul de la prochaine cible…')),zone=h('div',{},h('p',{class:'mut'},'Chargement de l\'historique…')),copy=h('button',{type:'button',class:'btn',onclick:()=>navigator.clipboard?.writeText(location.href).then(()=>{copy.textContent='Lien copié ✓'}).catch(()=>{copy.textContent='Copie impossible'})},'Copier le lien'),inC=cmp.includes(id);
-  d.replaceChildren(h('div',{class:'fi'},h('div',{class:'hd'},h('div',{},h('h2',{id:'fnom'},r.companyName),h('div',{class:'sub',style:'margin-top:2px'},rk(r.frRank)+' français · '+DATA.realms[realm].name+(r.vu?' · inactif depuis le '+fdate(r.vu):''))),h('button',{type:'button',class:'x','aria-label':'Fermer',onclick:closeFiche},'✕')),
+  d.replaceChildren(h('div',{class:'fi'},h('div',{class:'hd'},h('div',{},h('h2',{id:'fnom'},r.companyName,' ',flag(r.pays)),h('div',{class:'sub',style:'margin-top:2px'},rk(r.frRank)+' francophone · '+(PAYS[r.pays]?PAYS[r.pays]+' · ':'')+DATA.realms[realm].name+(r.vu?' · inactif depuis le '+fdate(r.vu):''))),h('button',{type:'button',class:'x','aria-label':'Fermer',onclick:closeFiche},'✕')),
     h('div',{class:'stats'},st('Valeur',money(r.companyValue),r.vu?null:sg(r.companyValueDiff,money)),st('Rang mondial',num(r.rank),r.rankDiff?sg(r.rankDiff,num):null),st('Rang EVA',num(r.evaRank),r.evaRankDiff?sg(r.evaRankDiff,num):null),st('Immobilier',money(r.buildingsValue),r.buildingsValueDiff?sg(r.buildingsValueDiff,money):null),st('Niveaux',lv(r.workers),r.workersDiff?sg(r.workersDiff,lv):null),st('Brevets',money(r.patentsValue),r.patentsValueDiff?sg(r.patentsValueDiff,money):null),st('Obligations',money(r.bondsSold),r.bondsSoldDiff?sg(r.bondsSoldDiff,money):null)),
     cib,zone,h('div',{class:'ctl'},h('button',{type:'button',class:'btn',onclick:e=>{const o=moi[realm]===id;epingler(o?null:id);e.currentTarget.textContent=o?'⭐ C\'est mon entreprise':'⭐ Épinglée ✓ (retirer)'}},moi[realm]===id?'⭐ Épinglée ✓ (retirer)':'⭐ C\'est mon entreprise'),h('a',{class:'btn',href:jeu(r),target:'_blank',rel:'noopener noreferrer'},'Voir dans le jeu ↗'),h('button',{type:'button',class:'btn',disabled:!inC&&cmp.length>=3,onclick:()=>{if(!inC)cmp.push(id);closeFiche();writeHash();drawCmp();$('#comparer').scrollIntoView()}},inC?'Voir la comparaison':cmp.length>=3?'Comparateur plein (3 maximum)':'Ajouter au comparateur'),copy)));
   if(!d.open)d.showModal();
@@ -289,7 +294,7 @@ async function drawFiche(){const id=fiche,r=rowOf(id),d=$('#dlg');if(!r)return;c
     chart(c,{series:[{name:m[1],color:'#d9772b',pts}],start:new Date(D(DATA.dates[realm])-(pts.length-1)*DAY),n:pts.length,fmt:rangFmt(fMet,m[2]),invert:'fe'.includes(fMet)})};go();
   const best=(k,min)=>{let b=null;F[k].forEach((v,i)=>{if(v!=null&&(b==null||(min?v<=b[0]:v>=b[0])))b=[v,i]});return b},dd=i=>h('small',{},'le '+fdate(new Date(+D(F.d0)+i*DAY)));let up=null,p=null,pi=0;
   F.v.forEach((v,i)=>{if(v==null)return;if(p!=null&&i-pi===1&&(up==null||v-p>up[0]))up=[v-p,i];p=v;pi=i});
-  const bv=best('v'),bf=best('f',true),be=best('e',true);rec.replaceChildren(...[bv&&st('Valeur la plus haute',big(bv[0]),dd(bv[1])),bf&&st('Meilleur rang français',rk(bf[0]),dd(bf[1])),be&&st('Meilleur rang EVA',rk(be[0]),dd(be[1])),up&&up[0]>0&&st('Meilleure journée','+'+big(up[0]),dd(up[1]))].filter(Boolean))}
+  const bv=best('v'),bf=best('f',true),be=best('e',true);rec.replaceChildren(...[bv&&st('Valeur la plus haute',big(bv[0]),dd(bv[1])),bf&&st('Meilleur rang francophone',rk(bf[0]),dd(bf[1])),be&&st('Meilleur rang EVA',rk(be[0]),dd(be[1])),up&&up[0]>0&&st('Meilleure journée','+'+big(up[0]),dd(up[1]))].filter(Boolean))}
 
 /* ---------- mon entreprise et prochaine cible ---------- */
 let moi=store.get('simcofr-moi')||{};
@@ -299,13 +304,13 @@ function rythme(F){if(!F)return null;const p=fenetre(F,'v',31).map((v,i)=>[i,v])
 const delai=j=>j>365?'plus d\'un an':j>=60?'environ '+Math.round(j/30)+' mois':j<1.5?'un jour environ':'environ '+Math.ceil(j)+' jours';
 async function duel(r){const R=ROWS[realm],dv=R.find(x=>x.frRank===r.frRank-1),de=R.find(x=>x.frRank===r.frRank+1),[A,B,C]=(await Promise.all([r,dv,de].map(x=>x&&getFiche(x.companyId)))).map(rythme);
   const ph=(o,ecart,va,vb,txt)=>va==null||vb==null?null:va-vb>0?txt(delai(ecart/(va-vb))):null,out=[];
-  if(dv){const e=dv.companyValue-r.companyValue,t=ph(dv,e,A,B,d=>`à dépasser dans ${d}`);out.push(h('p',{},'🎯 ',name(dv.companyId,dv.companyName),` (${rk(dv.frRank)}) est devant de `,h('b',{},big(e)),A==null||B==null?'.':t?h('span',{class:'up'},' : '+t+'.'):' : l\'écart ne se réduit pas en ce moment.'))}else out.push(h('p',{},'👑 Personne devant : première place française !'));
+  if(dv){const e=dv.companyValue-r.companyValue,t=ph(dv,e,A,B,d=>`à dépasser dans ${d}`);out.push(h('p',{},'🎯 ',name(dv.companyId,dv.companyName),` (${rk(dv.frRank)}) est devant de `,h('b',{},big(e)),A==null||B==null?'.':t?h('span',{class:'up'},' : '+t+'.'):' : l\'écart ne se réduit pas en ce moment.'))}else out.push(h('p',{},'👑 Personne devant : première place francophone !'));
   if(de){const e=r.companyValue-de.companyValue,t=ph(de,e,C,A,d=>`pourrait passer devant dans ${d}`);out.push(h('p',{},'🛡️ ',name(de.companyId,de.companyName),` (${rk(de.frRank)}) est derrière de `,h('b',{},big(e)),A==null||C==null?'.':t?h('span',{class:'down'},' : '+t+'.'):' : aucun danger au rythme actuel.'))}
   out.push(h('p',{class:'mut',style:'font-size:12px'},'Estimation au rythme des 30 derniers jours, hors journées exceptionnelles.'));return out}
 const choix=(id,txt,on)=>{const inp=h('input',{type:'search',list:id+'l',id,placeholder:txt,autocomplete:'off',oninput:()=>{const n=norm(inp.value.trim()),r=ROWS[realm].find(x=>norm(x.companyName)===n);if(r)on(r.companyId)}});return[h('div',{class:'search'},h('label',{class:'sr',for:id},txt),inp),h('datalist',{id:id+'l'},ROWS[realm].map(r=>h('option',{value:r.companyName})))]};
 async function drawMoi(){const id=moi[realm],r=id&&rowOf(id);if(!r){put('#moi',h('div',{class:'box moivide'},h('span',{},h('b',{},'⭐ Ton entreprise est au classement ?'),' Épingle-la pour la retrouver ici à chaque visite.'),choix('mq','Nom de ton entreprise…',epingler)));return}
   const c=h('div',{class:'chart'}),z=h('div',{class:'mut'},'Calcul de la prochaine cible…');
-  put('#moi',h('div',{class:'box moi'},h('div',{},h('div',{class:'mut'},'⭐ Mon entreprise'),h('div',{class:'nm'},name(id,r.companyName)),h('div',{class:'big'},money(r.companyValue)),h('div',{class:'sub',style:'margin-top:4px'},h('b',{},rk(r.frRank)+' français'),r.frRankDiff?sg(r.frRankDiff,num):null,r.vu?'· inactif depuis le '+fdate(r.vu,{day:'numeric',month:'long'}):[h('span',{},'· sur 24 h'),sg(r.companyValueDiff,big)],r.evaRank?`· EVA ${rk(r.evaRank)}`:null),h('div',{class:'act'},h('button',{type:'button',class:'lien',onclick:()=>openFiche(id)},'Voir ma fiche'),h('button',{type:'button',class:'lien',onclick:()=>epingler(null)},'Changer d\'entreprise'))),h('div',{},c,h('div',{class:'sub',style:'margin:0'},'Valeur sur 30 jours')),h('div',{},z)));
+  put('#moi',h('div',{class:'box moi'},h('div',{},h('div',{class:'mut'},'⭐ Mon entreprise'),h('div',{class:'nm'},name(id,r.companyName)),h('div',{class:'big'},money(r.companyValue)),h('div',{class:'sub',style:'margin-top:4px'},h('b',{},rk(r.frRank)+' francophone'),r.frRankDiff?sg(r.frRankDiff,num):null,r.vu?'· inactif depuis le '+fdate(r.vu,{day:'numeric',month:'long'}):[h('span',{},'· sur 24 h'),sg(r.companyValueDiff,big)],r.evaRank?`· EVA ${rk(r.evaRank)}`:null),h('div',{class:'act'},h('button',{type:'button',class:'lien',onclick:()=>openFiche(id)},'Voir ma fiche'),h('button',{type:'button',class:'lien',onclick:()=>epingler(null)},'Changer d\'entreprise'))),h('div',{},c,h('div',{class:'sub',style:'margin:0'},'Valeur sur 30 jours')),h('div',{},z)));
   const reg=realm,F=await getFiche(id);if(reg!==realm||moi[realm]!==id||!c.isConnected)return;
   if(F){const p=fenetre(F,'v',31);chart(c,{series:[{name:'Valeur',color:'#d9772b',pts:p}],start:new Date(D(DATA.dates[realm])-30*DAY),n:31,fmt:big,height:70,mini:true})}
   const d=await duel(r);if(z.isConnected){z.classList.remove('mut');z.replaceChildren(...d)}}
@@ -314,10 +319,10 @@ let cMet='p',cRange=90;const CO=['#d9772b','#4a8fea','#d55181'];let slots={};
 const colorOf=id=>{for(const k in slots)if(!cmp.includes(+k))delete slots[k];if(!(id in slots))slots[id]=[0,1,2].find(i=>!Object.values(slots).includes(i));return CO[slots[id]]};
 async function drawCmp(){const R=ROWS[realm],inp=h('input',{type:'search',list:'noms',id:'cq',placeholder:'Ajouter une entreprise…',autocomplete:'off',oninput:()=>{const n=norm(inp.value.trim()),r=R.find(x=>norm(x.companyName)===n);if(r&&!cmp.includes(r.companyId)&&cmp.length<3){cmp.push(r.companyId);writeHash();drawCmp()}}});
   const rows=cmp.map(rowOf).filter(Boolean),leg=h('div',{class:'leg'},rows.map(r=>h('span',{},h('i',{class:'key',style:'background:'+colorOf(r.companyId)}),name(r.companyId,r.companyName),h('button',{type:'button','aria-label':'Retirer '+r.companyName,onclick:()=>{cmp=cmp.filter(i=>i!==r.companyId);writeHash();drawCmp()}},'✕')))),zone=h('div',{class:'chart'}),s1=h('div',{class:'seg',id:'cm',role:'group','aria-label':'Mesure comparée'}),s2=h('div',{class:'seg',id:'cr',role:'group','aria-label':'Période'});
-  const L=[['Rang français',r=>rk(r.frRank)],['Rang mondial',r=>num(r.rank)],['Valeur',r=>big(r.companyValue)],['Sur 24 h',r=>sg(r.companyValueDiff,big)],['Rang EVA',r=>num(r.evaRank)],['Immobilier',r=>big(r.buildingsValue)],['Niveaux',r=>lv(r.workers)],['Brevets',r=>big(r.patentsValue)],['Obligations',r=>big(r.bondsSold)]];
-  put('#cmp',h('p',{class:'note'},'Choisis jusqu\'à trois entreprises du même royaume pour superposer leurs courbes.'),rows.length<3?h('div',{class:'bar'},h('div',{class:'search'},h('label',{class:'sr',for:'cq'},'Ajouter une entreprise à comparer'),inp),h('datalist',{id:'noms'},R.map(r=>h('option',{value:r.companyName})))):null,rows.length?[leg,h('div',{class:'box'},h('div',{class:'ctl',style:'margin-top:0'},s1,s2),zone),h('div',{class:'cmp',style:'margin-top:12px'},h('table',{},h('thead',{},h('tr',{},h('th',{}),rows.map(r=>h('th',{scope:'col'},r.companyName)))),h('tbody',{},L.map(([t,f])=>h('tr',{style:'cursor:auto'},h('td',{class:'mut'},t),rows.map(r=>h('td',{},f(r))))))))]:null);
+  const L=[['Rang francophone',r=>rk(r.frRank)],['Rang mondial',r=>num(r.rank)],['Valeur',r=>big(r.companyValue)],['Sur 24 h',r=>sg(r.companyValueDiff,big)],['Rang EVA',r=>num(r.evaRank)],['Immobilier',r=>big(r.buildingsValue)],['Niveaux',r=>lv(r.workers)],['Brevets',r=>big(r.patentsValue)],['Obligations',r=>big(r.bondsSold)]];
+  put('#cmp',h('p',{class:'note'},'Choisis jusqu\'à trois entreprises du même royaume pour superposer leurs courbes.'),rows.length<3?h('div',{class:'bar'},h('div',{class:'search'},h('label',{class:'sr',for:'cq'},'Ajouter une entreprise à comparer'),inp),h('datalist',{id:'noms'},R.map(r=>h('option',{value:r.companyName})))):null,rows.length?[leg,h('div',{class:'box'},h('div',{class:'ctl',style:'margin-top:0'},s1,s2),zone),h('div',{class:'cmp',style:'margin-top:12px'},h('table',{},h('thead',{},h('tr',{},h('th',{}),rows.map(r=>h('th',{scope:'col'},flag(r.pays),' ',r.companyName)))),h('tbody',{},L.map(([t,f])=>h('tr',{style:'cursor:auto'},h('td',{class:'mut'},t),rows.map(r=>h('td',{},f(r))))))))]:null);
   if(!rows.length)return;const ids=rows.map(r=>r.companyId).join(),F=await Promise.all(rows.map(r=>getFiche(r.companyId)));if(ids!==cmp.join()||!zone.isConnected)return;
-  const go=()=>{seg('#cm',[['p','Évolution en %'],['v','Valeur'],['f','Rang français'],['e','Rang EVA']],cMet,k=>{cMet=k;go()});seg('#cr',RANGE,cRange,k=>{cRange=k;go()});
+  const go=()=>{seg('#cm',[['p','Évolution en %'],['v','Valeur'],['f','Rang francophone'],['e','Rang EVA']],cMet,k=>{cMet=k;go()});seg('#cr',RANGE,cRange,k=>{cRange=k;go()});
     let S=rows.map((r,i)=>({name:r.companyName,color:colorOf(r.companyId),pts:F[i]?fenetre(F[i],cMet==='p'?'v':cMet,cRange):[]})).filter(s=>s.pts.some(v=>v!=null));if(!S.length){zone.replaceChildren(h('p',{class:'mut'},'L\'historique n\'est pas encore disponible.'));return}
     if(cMet==='p'){const b=Math.max(...S.map(s=>s.pts.findIndex(v=>v!=null)));S=S.map(s=>{const p=s.pts.slice(b),z=p.find(v=>v!=null);return{...s,pts:p.map(v=>v==null?null:v/z-1)}})}
     const n=S[0].pts.length;chart(zone,{series:S,start:new Date(D(DATA.dates[realm])-(n-1)*DAY),n,height:280,invert:'fe'.includes(cMet),fmt:cMet==='p'?(v,ax)=>pct(v,ax&&Math.abs(v)>=.1||v===0?0:1):cMet==='v'?big:v=>rk(Math.round(v))})};go()}

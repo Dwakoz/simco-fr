@@ -1,4 +1,4 @@
-# Entreprises à ne plus afficher sur le site, même si elles sont « pays = France ».
+# Entreprises à ne plus afficher sur le site, même si leur pays est importé automatiquement.
 # Une par ligne : royaume;identifiant  ou  royaume;nom exact   (0 = Magnats, 1 = Entrepreneurs)
 # Le retrait l'emporte sur ajouts.txt. Exemple, à écrire sans le # :
 # 0;848285

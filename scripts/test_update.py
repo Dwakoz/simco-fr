@@ -92,6 +92,31 @@ class Listes(unittest.TestCase):
         self.assertEqual(len(retires), 2)
 
 
+class Pays(unittest.TestCase):
+    def test_import_une_seule_fois(self):
+        j = {"0": [{"id": 1, "name": "A"}], "1": []}
+        base = {"BE": [{"id": 2, "name": "B"}, {"id": 9, "name": "Exclue"}], "FR": [{"id": 1, "name": "A"}, {"id": 5, "name": "Nouvelle FR"}]}
+
+        def faux(path, params=None):
+            if path.endswith("/companies"):
+                return {"companies": base.get(params["country"]) if path == "/realms/0/companies" else None, "metadata": {"lastPage": None}}
+            return {"company": {"country": "fr"}}
+        with mock.patch.object(u, "get", faux):
+            u.importer(j, {"0": {9}, "1": set()})
+            u.completer_pays(j)
+            self.assertEqual([(c["id"], c["pays"]) for c in j["0"]], [(1, "FR"), (2, "BE")])
+            self.assertEqual(j["pays"], list(u.PAYS))
+            base["BE"].append({"id": 3, "name": "C"})
+            u.importer(j, {"0": {9}, "1": set()})
+        self.assertEqual(len(j["0"]), 2)  # liste figée
+
+    def test_pays_en_panne_reessaye(self):
+        j = {"0": [{"id": 1, "name": "A"}], "1": []}
+        with mock.patch.object(u, "get", mock.Mock(side_effect=OSError())):
+            u.importer(j, {"0": set(), "1": set()})
+        self.assertEqual(j["pays"], ["FR"])
+
+
 class Actus(unittest.TestCase):
     def test_pas_de_faux_leader(self):
         rows = [ligne(1, "Un", frRank=1)]
@@ -143,7 +168,7 @@ class Semaine(unittest.TestCase):
         faits, t = u.faits_semaine(s, "0", "2026-12-28", {"1": "A", "2": "B"})
         d = {f["type"]: f["texte"] for f in faits}
         self.assertEqual((t["valeur"], t["ecart"], t["hausses"]), (215e6, 25e6, 1))
-        self.assertIn("B prend la première place française à A", d["leader"])
+        self.assertIn("B prend la première place francophone à A", d["leader"])
         self.assertIn("5,00 millions $ de moins (5,00 %)", d["baisse"])
 
 

@@ -1,6 +1,6 @@
-# Les Français de SimCompanies
+# Les Francophones de SimCompanies
 
-Le classement quotidien des joueurs français de [SimCompanies](https://www.simcompanies.com), avec les nouvelles du jour, les dépassements, les records et une fiche pour chaque entreprise.
+Le classement quotidien des joueurs francophones (France, Belgique, Suisse, Luxembourg, Monaco) de [SimCompanies](https://www.simcompanies.com), avec les nouvelles du jour, les dépassements, les records et une fiche pour chaque entreprise.
 
 **Le site : https://dwakoz.github.io/simco-fr/**
 
@@ -20,6 +20,9 @@ Le classement quotidien des joueurs français de [SimCompanies](https://www.simc
 - Les « nouvelles du jour » et le bilan de la semaine sont rédigés par une IA (Claude) à partir de faits déjà calculés. Si l'IA n'est pas disponible, un texte automatique prend le relais.
 - Un joueur absent du classement du jour garde sa place en grisé pendant 30 jours, avec sa dernière valeur connue.
 - Quand une entreprise n'a pas l'ancienneté demandée, le record indique sa durée réelle. L'historique du rang EVA commence en juillet 2026.
+
+## Qui est affiché
+Le pays est celui indiqué sur SimcoTools. Il ne dit pas la langue parlée : un joueur suisse ou belge peut donc ne pas être francophone.
 
 ## Données
 Toutes les données viennent de l'API publique de [SimcoTools](https://simcotools.com), que je remercie. Seules des informations déjà publiques sur les entreprises sont affichées.
