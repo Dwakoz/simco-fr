@@ -369,16 +369,9 @@ RÈGLES
 - Pas de moquerie : une baisse se raconte comme un coup de moins bien, avec fair-play, jamais comme une humiliation.
 
 FORMAT : réponds UNIQUEMENT par ce JSON :
-{"Magnats": {"titre": "...", "items": ["...", ...]}, "Entrepreneurs": {"titre": "...", "items": ["...", ...]}, "blague": "..."}
+{"Magnats": {"titre": "...", "items": ["...", ...]}, "Entrepreneurs": {"titre": "...", "items": ["...", ...]}}
 - titre : accroche de 60 caractères maximum sur le fait marquant du royaume, sans date et sans les mots « gazette », « flash » ou « bulletin ».
-- items : 4 à 6 textes par royaume (moins s'il y a moins de faits, une liste vide si le royaume n'a aucun fait) d'une ou deux phrases, 200 caractères maximum. Chacun commence par un emoji différent.
-- blague : une blague courte, gentille et un peu absurde (200 caractères maximum) sur le thème donné. Elle ne vise ni ne nomme JAMAIS un joueur, une entreprise ou une personne réelle, et n'évoque ni politique, ni religion, ni sujet sensible. Elle doit être différente des blagues récentes fournies, dans l'idée comme dans la forme."""
-
-THEMES = ["un entrepôt qui déborde", "la météo de l'économie", "un restaurant qui attend ses clients", "un pilote d'avion-cargo", "une usine de chaussures", "un renard chef d'entreprise",
-          "une plantation de coton", "un prix qui change dès qu'on a le dos tourné", "une réunion de robots", "une mine où l'on ne trouve jamais ce qu'on cherche", "un brevet très inutile",
-          "une ferme de vaches très organisées", "un ascenseur en panne au siège social", "un stagiaire trop motivé", "une fusée livrée en retard", "un marchand de sable",
-          "une obligation qui se prend au sérieux", "un chantier qui n'en finit pas", "un supermarché le samedi", "un raffineur qui voit la vie en rose", "un vendeur de glaces en hiver"]
-
+- items : 4 à 6 textes par royaume (moins s'il y a moins de faits, une liste vide si le royaume n'a aucun fait) d'une ou deux phrases, 200 caractères maximum. Chacun commence par un emoji différent."""
 
 def nombres(t):
     """Nombres d'un texte, sans espaces de milliers ni signe : « +4 641 places » donne {"4641"}."""
@@ -413,21 +406,15 @@ def verifier_ia(j, cands):
     return out
 
 
-def ia_text(cands, day, recentes, deja=()):
+def ia_text(cands, day, deja=()):
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         log("Pas de clé ANTHROPIC_API_KEY : texte automatique")
         return None
     demande = {"date": day, "faits": {REALMS[int(r)]: [{"type": c["type"], "fait": c["texte"]} for c in cands[r]] for r in R01},
-               "theme_blague": THEMES[_date.fromisoformat(day).toordinal() % len(THEMES)], "blagues_recentes": recentes, "textes_deja_publies": list(deja)}
+               "textes_deja_publies": list(deja)}
     r = appel_ia(SYSTEM, demande, cands)
-    if not r:
-        return None
-    textes, j = r
-    blague = clean(j["blague"], 260).strip() if isinstance(j.get("blague"), str) else ""
-    if any(c["entreprise"].lower() in blague.lower() for r in R01 for c in cands[r]):
-        blague = ""
-    return textes, blague
+    return r[0] if r else None
 
 
 def appel_ia(system, demande, cands):
@@ -467,28 +454,30 @@ def appel_ia(system, demande, cands):
     return None
 
 
-# ---------- blagues (secours si l'IA est indisponible) ----------
-BLAGUES = [
-    "Un bon entrepreneur sait deux choses : que le marché monte, et que ça va redescendre juste après son achat.",
-    "Mon plan d'investissement est infaillible : acheter bas, vendre haut, et pleurer quand le prix fait l'inverse.",
-    "Dans SimCompanies, la patience est une ressource : elle se vend mal mais ne perd jamais de valeur.",
-    "J'ai voulu bâtir un empire en une journée. Le jeu m'a gentiment rappelé que les bâtiments, ça prend du temps.",
-    "Les obligations, c'est comme les promesses : plus on en vend, plus on doit les honorer.",
-    "Le rang EVA, c'est comme la balance : on la regarde plus souvent qu'on ne l'avoue.",
-    "Entrepôt plein, portefeuille vide : c'est ce qu'on appelle un excellent stock.",
-    "On m'a dit « diversifie ». Maintenant j'ai dix petites usines qui perdent chacune un peu d'argent.",
-    "Un brevet, c'est une idée géniale que l'on paie cher pour pouvoir la garder pour soi.",
-    "Les niveaux, c'est comme les mauvaises idées : on en ajoute toujours un de plus.",
-    "Chaque matin, un entrepreneur ouvre son classement. Il le referme aussitôt si ça a baissé.",
-    "Le secret de la réussite : acheter ce que tout le monde veut, juste avant que tout le monde le veuille.",
-    "Quand tout va bien dans le jeu, c'est que tu n'as pas encore regardé les prix.",
-    "La gestion du risque, version SimCompanies : acheter, croiser les doigts, rafraîchir la page.",
-    "Dans le doute, construis. Dans le doute encore, regarde d'abord le prix de l'immobilier.",
-]
+# ---------- blague du jour ----------
+def empreinte(t):
+    return hashlib.sha1(t.encode()).hexdigest()[:8]
 
 
-def blague_du_jour(day):
-    return BLAGUES[_date.fromisoformat(day).toordinal() % len(BLAGUES)]
+def blague_du_jour(day, actuelle, vues):
+    """Une blague de blagues.txt, jamais deux fois la même tant qu'il en reste. Celle du jour ne change que si on la supprime du fichier.
+    « vues » (empreintes, de la plus ancienne à la plus récente) est mise à jour."""
+    p = ROOT / "blagues.txt"
+    toutes = [x.strip() for x in p.read_text("utf-8-sig").splitlines() if x.strip() and not x.lstrip().startswith("#")] if p.exists() else []
+    toutes = list(dict.fromkeys(clean(x, 300) for x in toutes))
+    if not toutes:
+        return ""
+    if actuelle in toutes:
+        return actuelle
+    libres = [b for b in toutes if empreinte(b) not in vues]
+    if not libres:  # tout est passé : on repart de la moins récente
+        libres = [min(toutes, key=lambda b: vues.index(empreinte(b)))]
+    choix = min(libres, key=lambda b: empreinte(day + b))
+    if empreinte(choix) in vues:
+        vues.remove(empreinte(choix))
+    vues.append(empreinte(choix))
+    del vues[:-1000]
+    return choix
 
 
 # ---------- économie du royaume ----------
@@ -917,7 +906,9 @@ def main():
     # l'IA a échoué plus tôt dans la journée : on retente aux passages suivants, trois fois au plus
     retenter = cle and pa.get("date") == day and pa.get("reprises", 0) < 3 and \
         any(b.get("source") == "auto" for b in (pa.get("realms") or {}).values())
-    change = bilan_du or retenter or force or not prev_ok or nouveau_jour or prev.get("listHash") != lh or mieux or recuperees or eco != prev.get("eco") or bool(retires)
+    vues = list(prev.get("blaguesVues", []))
+    blague = blague_du_jour(day, pa.get("blague") if pa.get("date") == day else None, vues)
+    change = blague != pa.get("blague") or bilan_du or retenter or force or not prev_ok or nouveau_jour or prev.get("listHash") != lh or mieux or recuperees or eco != prev.get("eco") or bool(retires)
     if json.dumps(joueurs) != avant:
         save("joueurs.json", joueurs)
     if not change:
@@ -932,7 +923,7 @@ def main():
     suivi.save()
 
     data = {"v": VERSION, "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "dates": dates, "listHash": lh, "manque": manque,
-            "cols": COLS, "realms": {}, "eco": eco, "records": {}, "mouvements": {}, "paliers": {}, "bilans": bilans, "actus": None, "historique": []}
+            "cols": COLS, "realms": {}, "eco": eco, "records": {}, "mouvements": {}, "paliers": {}, "bilans": bilans, "blaguesVues": vues, "actus": None, "historique": []}
     cands, faits, totaux = {}, {}, {}
     for r in R01:
         noms = {str(c["id"]): c["name"] for c in joueurs[r]}
@@ -963,17 +954,16 @@ def main():
     if not a_faire:
         actus = old_jour
     else:
-        recentes = [h["blague"] for h in hist[:7] if h.get("blague")]
         derniers = [b for b in (old_jour, *hist[:2]) if b and b.get("realms")]
-        res = ia_text({r: cands[r] if r in a_faire else [] for r in R01}, day, recentes, [t for b in derniers for x in b["realms"].values() for t in x["items"]])
-        textes, blague = res or ({}, "")
-        if old_jour and old_jour.get("blagueSource") == "ia":
-            blague = old_jour["blague"]  # la blague ne change pas en cours de journée
-        actus = {"date": day, "realms": {}, "blague": blague or blague_du_jour(day), "blagueSource": "ia" if blague else "auto"}
+        res = ia_text({r: cands[r] if r in a_faire else [] for r in R01}, day, [t for b in derniers for x in b["realms"].values() for t in x["items"]])
+        textes = res or {}
+        actus = {"date": day, "realms": {}}
         for r in R01:
             actus["realms"][r] = garder.get(r) or dict(textes.get(r) or rules_text(cands[r]), source="ia" if r in textes else "auto", jour=dates[r], partiel=not complet[r])
         if any(b["source"] == "auto" for b in actus["realms"].values()):
             actus["reprises"] = (old_jour or {}).get("reprises", 0) + 1 if retenter else 0
+    actus["blague"] = blague
+    actus.pop("blagueSource", None)
     if bilan_du and all(faits.values()):
         nouveau = faire_bilan(faits, totaux, fin, (fait or {}).get("essais", 0) + 1)
         data["bilans"] = sorted([nouveau] + [b for b in bilans if b["fin"] != fin], key=lambda b: b["fin"], reverse=True)[:8]

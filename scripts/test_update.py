@@ -117,6 +117,20 @@ class Pays(unittest.TestCase):
         self.assertEqual(j["pays"], ["FR"])
 
 
+class Blagues(unittest.TestCase):
+    def test_sans_repetition_et_remplacement(self):
+        f = u.ROOT / "blagues.txt"
+        f.write_text("# note\nun\ndeux\n\ntrois\n", "utf-8")
+        vues, sorties = [], []
+        for i in range(1, 7):
+            sorties.append(u.blague_du_jour(f"2026-12-0{i}", None, vues))
+        self.assertEqual(set(sorties[:3]), {"un", "deux", "trois"})
+        self.assertEqual(sorties[:3], sorties[3:])
+        self.assertEqual(u.blague_du_jour("2026-12-06", sorties[5], vues), sorties[5])
+        f.write_text("un\ndeux\ntrois\n".replace(sorties[5] + "\n", ""), "utf-8")
+        self.assertNotEqual(u.blague_du_jour("2026-12-06", sorties[5], vues), sorties[5])
+
+
 class Actus(unittest.TestCase):
     def test_pas_de_faux_leader(self):
         rows = [ligne(1, "Un", frRank=1)]

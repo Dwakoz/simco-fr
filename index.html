@@ -221,7 +221,7 @@ function drawTop(){const R=ROWS[realm],act=R.filter(r=>!r.vu),ina=R.length-act.l
     duo.push(h('div',{class:'box eco'},h('h3',{},'Ambiance de l\'économie'),h('div',{},h('div',{class:'ph'},p[0]+' '+p[1]),h('div',{class:'big'},big(e.valeur)),h('div',{class:'sub'},'valeur totale du royaume',e.valeurPct!=null?sg(e.valeurPct,v=>dec(v*100,2)+' %'):null)),h('div',{},c,h('div',{class:'sub',style:'margin:0'},'Valeur du royaume sur 30 jours')),
       h('div',{class:'sub',style:'grid-column:1/-1'},`${num(e.actives)} entreprises actives`+(j!=null?` · phase en cours depuis le ${fdate(e.depuis,{day:'numeric',month:'long'})} (${pls(j,'jour')})`:'')+` · prochain changement possible : ${nextFriday().toLocaleString('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`)));
     if(e.serie)requestAnimationFrame(()=>chart(c,{series:[{name:'Valeur du royaume',color:'#d9772b',pts:e.serie}],start:new Date(D(e.date)-(e.serie.length-1)*DAY),n:e.serie.length,fmt:big,height:64,mini:true}))}
-  if(a&&a.blague)duo.push(h('div',{class:'box joke'},h('h3',{},'😄 La blague du jour'),h('p',{},a.blague),h('div',{class:'sub'},a.blagueSource==='ia'?'écrite par l\'IA, sans méchanceté':'une blague maison')));
+  if(a&&a.blague)duo.push(h('div',{class:'box joke'},h('h3',{},'😄 La blague du jour'),h('p',{},a.blague),h('div',{class:'sub'},h('span',{},'Tu en as une meilleure ? Envoie-la en message privé à ',h('a',{href:'https://www.simcompanies.com/fr/company/0/TAMED-FOX/',target:'_blank',rel:'noopener noreferrer',style:'color:var(--gold)'},'TAMED FOX'),' dans le jeu.'))));
   put('#duo',duo)}
 
 /* ---------- nouvelles, dépassements, records ---------- */
