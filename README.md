@@ -31,4 +31,4 @@ Toutes les données viennent de l'API publique de [SimcoTools](https://simcotool
 Site de fan, gratuit, **non affilié à SimCompanies**.
 
 ## Retrait ou correction
-Une entreprise ne doit pas apparaître, ou une information est fausse ? Ouvre une demande dans l'onglet [Issues](https://github.com/Dwakoz/simco-fr/issues) en indiquant le nom de l'entreprise et le royaume : elle sera retirée ou corrigée.
+Une entreprise ne doit pas apparaître, ou une information est fausse ? Écris en message privé à [TAMED FOX](https://www.simcompanies.com/fr/company/0/TAMED-FOX/) dans le jeu, en indiquant le nom de l'entreprise et le royaume : elle sera retirée ou corrigée.
